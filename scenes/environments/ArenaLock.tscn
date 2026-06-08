@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cmhqspkf2qd4x"]
+
+[ext_resource type="Script" uid="uid://g6u5laka5g2d" path="res://scripts/environment/ArenaLock.gd" id="1_kf8v0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(320, 280)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
+size = Vector2(48, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
+size = Vector2(48, 900)
+
+[node name="ArenaLock" type="Area2D" unique_id=2057442005]
+collision_layer = 2
+script = ExtResource("1_kf8v0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1420852036]
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=982291019]
+visible = false
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=1434688853]
+shape = SubResource("RectangleShape2D_left")
+disabled = true
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=170631321]
+visible = false
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1026815895]
+shape = SubResource("RectangleShape2D_right")
+disabled = true

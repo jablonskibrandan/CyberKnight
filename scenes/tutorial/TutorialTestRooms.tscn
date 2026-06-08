@@ -1,0 +1,380 @@
+[gd_scene format=3 uid="uid://byd6uvp0fcc2s"]
+
+[ext_resource type="PackedScene" uid="uid://b0r8p8ykc21d4" path="res://scenes/player/Player.tscn" id="1_nky1v"]
+
+[sub_resource type="RectangleShape2D" id="RoomFloorShape"]
+size = Vector2(640, 24)
+
+[sub_resource type="RectangleShape2D" id="WallHorizontalShape"]
+size = Vector2(640, 24)
+
+[sub_resource type="RectangleShape2D" id="WallVerticalShape"]
+size = Vector2(24, 320)
+
+[node name="TutorialTestRooms" type="Node2D" unique_id=1714664044]
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=296676403]
+position = Vector2(80, 240)
+
+[node name="Rooms" type="Node2D" parent="." unique_id=1349106091]
+
+[node name="Room1_Movement" type="Node2D" parent="Rooms" unique_id=2119898494]
+
+[node name="Floor" type="StaticBody2D" parent="Rooms/Room1_Movement" unique_id=1096552157]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room1_Movement/Floor" unique_id=1156854089]
+position = Vector2(320, 320)
+shape = SubResource("RoomFloorShape")
+
+[node name="Ceiling" type="StaticBody2D" parent="Rooms/Room1_Movement" unique_id=445536909]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room1_Movement/Ceiling" unique_id=2012611131]
+position = Vector2(320, 0)
+shape = SubResource("WallHorizontalShape")
+
+[node name="LeftWall" type="StaticBody2D" parent="Rooms/Room1_Movement" unique_id=1467777871]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room1_Movement/LeftWall" unique_id=616482205]
+position = Vector2(0, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="RightWall" type="StaticBody2D" parent="Rooms/Room1_Movement" unique_id=1083320200]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room1_Movement/RightWall" unique_id=2044918607]
+position = Vector2(640, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="JumpPlatform" type="StaticBody2D" parent="Rooms/Room1_Movement" unique_id=342265747]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room1_Movement/JumpPlatform" unique_id=1746372510]
+position = Vector2(395, 210)
+scale = Vector2(0.25, 1)
+shape = SubResource("WallHorizontalShape")
+
+[node name="PromptMarker" type="Marker2D" parent="Rooms/Room1_Movement" unique_id=774848989]
+position = Vector2(96, 224)
+
+[node name="RoomExit" type="Marker2D" parent="Rooms/Room1_Movement" unique_id=1172128195]
+position = Vector2(610, 250)
+
+[node name="FloorVisual" type="Polygon2D" parent="Rooms/Room1_Movement" unique_id=1561867364]
+color = Color(0.18, 0.17, 0.22, 1)
+polygon = PackedVector2Array(0, 296, 640, 296, 640, 332, 0, 332)
+
+[node name="Room1Backplate" type="Polygon2D" parent="Rooms/Room1_Movement" unique_id=1885272242]
+z_index = -10
+color = Color(0.07, 0.065, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 320, 0, 320)
+
+[node name="Room2_Slash" type="Node2D" parent="Rooms" unique_id=384496183]
+position = Vector2(760, 0)
+
+[node name="Floor" type="StaticBody2D" parent="Rooms/Room2_Slash" unique_id=2029685602]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room2_Slash/Floor" unique_id=1600832000]
+position = Vector2(320, 320)
+shape = SubResource("RoomFloorShape")
+
+[node name="Ceiling" type="StaticBody2D" parent="Rooms/Room2_Slash" unique_id=1932149087]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room2_Slash/Ceiling" unique_id=1974499491]
+position = Vector2(320, 0)
+shape = SubResource("WallHorizontalShape")
+
+[node name="LeftWall" type="StaticBody2D" parent="Rooms/Room2_Slash" unique_id=140160583]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room2_Slash/LeftWall" unique_id=1406837753]
+position = Vector2(0, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="RightWall" type="StaticBody2D" parent="Rooms/Room2_Slash" unique_id=497544867]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room2_Slash/RightWall" unique_id=292902564]
+position = Vector2(640, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="EnemySpawn_Basic" type="Marker2D" parent="Rooms/Room2_Slash" unique_id=818065534]
+position = Vector2(410, 264)
+
+[node name="PromptMarker" type="Marker2D" parent="Rooms/Room2_Slash" unique_id=1012753117]
+position = Vector2(120, 224)
+
+[node name="RoomExit" type="Marker2D" parent="Rooms/Room2_Slash" unique_id=1037589401]
+position = Vector2(610, 250)
+
+[node name="FloorVisual" type="Polygon2D" parent="Rooms/Room2_Slash" unique_id=299354278]
+color = Color(0.18, 0.17, 0.22, 1)
+polygon = PackedVector2Array(0, 296, 640, 296, 640, 332, 0, 332)
+
+[node name="Room2Backplate" type="Polygon2D" parent="Rooms/Room2_Slash" unique_id=902591970]
+z_index = -10
+color = Color(0.07, 0.065, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 320, 0, 320)
+
+[node name="Room3_EightWayShooting" type="Node2D" parent="Rooms" unique_id=1522303165]
+position = Vector2(1520, 0)
+
+[node name="Floor" type="StaticBody2D" parent="Rooms/Room3_EightWayShooting" unique_id=169852859]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room3_EightWayShooting/Floor" unique_id=1188163736]
+position = Vector2(320, 320)
+shape = SubResource("RoomFloorShape")
+
+[node name="Ceiling" type="StaticBody2D" parent="Rooms/Room3_EightWayShooting" unique_id=744875447]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room3_EightWayShooting/Ceiling" unique_id=1007549886]
+position = Vector2(320, 0)
+shape = SubResource("WallHorizontalShape")
+
+[node name="LeftWall" type="StaticBody2D" parent="Rooms/Room3_EightWayShooting" unique_id=454839843]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room3_EightWayShooting/LeftWall" unique_id=1210115546]
+position = Vector2(0, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="RightWall" type="StaticBody2D" parent="Rooms/Room3_EightWayShooting" unique_id=448983350]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room3_EightWayShooting/RightWall" unique_id=2000989976]
+position = Vector2(640, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="TargetMarkers" type="Node2D" parent="Rooms/Room3_EightWayShooting" unique_id=2131516603]
+
+[node name="Target_UpLeft" type="Marker2D" parent="Rooms/Room3_EightWayShooting/TargetMarkers" unique_id=2099699163]
+position = Vector2(210, 120)
+
+[node name="Target_UpRight" type="Marker2D" parent="Rooms/Room3_EightWayShooting/TargetMarkers" unique_id=516161995]
+position = Vector2(430, 120)
+
+[node name="Target_Right" type="Marker2D" parent="Rooms/Room3_EightWayShooting/TargetMarkers" unique_id=253320516]
+position = Vector2(540, 230)
+
+[node name="PromptMarker" type="Marker2D" parent="Rooms/Room3_EightWayShooting" unique_id=265148389]
+position = Vector2(100, 224)
+
+[node name="RoomExit" type="Marker2D" parent="Rooms/Room3_EightWayShooting" unique_id=1764853054]
+position = Vector2(610, 250)
+
+[node name="FloorVisual" type="Polygon2D" parent="Rooms/Room3_EightWayShooting" unique_id=1070433846]
+color = Color(0.18, 0.17, 0.22, 1)
+polygon = PackedVector2Array(0, 296, 640, 296, 640, 332, 0, 332)
+
+[node name="Room3Backplate" type="Polygon2D" parent="Rooms/Room3_EightWayShooting" unique_id=967842458]
+z_index = -10
+color = Color(0.07, 0.065, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 320, 0, 320)
+
+[node name="Room4_GrappleSwing" type="Node2D" parent="Rooms" unique_id=59208294]
+position = Vector2(0, 470)
+
+[node name="FloorLeft" type="StaticBody2D" parent="Rooms/Room4_GrappleSwing" unique_id=624363831]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room4_GrappleSwing/FloorLeft" unique_id=1368345173]
+position = Vector2(150, 320)
+scale = Vector2(0.45, 1)
+shape = SubResource("WallHorizontalShape")
+
+[node name="FloorRight" type="StaticBody2D" parent="Rooms/Room4_GrappleSwing" unique_id=1857694354]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room4_GrappleSwing/FloorRight" unique_id=2071549670]
+position = Vector2(510, 320)
+scale = Vector2(0.45, 1)
+shape = SubResource("WallHorizontalShape")
+
+[node name="Ceiling" type="StaticBody2D" parent="Rooms/Room4_GrappleSwing" unique_id=776664151]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room4_GrappleSwing/Ceiling" unique_id=736214506]
+position = Vector2(320, 0)
+shape = SubResource("WallHorizontalShape")
+
+[node name="LeftWall" type="StaticBody2D" parent="Rooms/Room4_GrappleSwing" unique_id=1951040148]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room4_GrappleSwing/LeftWall" unique_id=248636610]
+position = Vector2(0, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="RightWall" type="StaticBody2D" parent="Rooms/Room4_GrappleSwing" unique_id=1523704860]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room4_GrappleSwing/RightWall" unique_id=12175631]
+position = Vector2(640, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="PitMarker" type="Marker2D" parent="Rooms/Room4_GrappleSwing" unique_id=777293231]
+position = Vector2(320, 320)
+
+[node name="GrapplePoint_A" type="Area2D" parent="Rooms/Room4_GrappleSwing" unique_id=1450835970 groups=["grapple_points"]]
+position = Vector2(290, 120)
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room4_GrappleSwing/GrapplePoint_A" unique_id=563258688]
+scale = Vector2(0.65, 0.65)
+shape = SubResource("WallVerticalShape")
+
+[node name="GrapplePoint_B" type="Area2D" parent="Rooms/Room4_GrappleSwing" unique_id=2051938251 groups=["grapple_points"]]
+position = Vector2(380, 110)
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room4_GrappleSwing/GrapplePoint_B" unique_id=1930752175]
+scale = Vector2(0.65, 0.65)
+shape = SubResource("WallVerticalShape")
+
+[node name="PromptMarker" type="Marker2D" parent="Rooms/Room4_GrappleSwing" unique_id=1318991902]
+position = Vector2(86, 224)
+
+[node name="RoomExit" type="Marker2D" parent="Rooms/Room4_GrappleSwing" unique_id=226670533]
+position = Vector2(610, 250)
+
+[node name="FloorLeftVisual" type="Polygon2D" parent="Rooms/Room4_GrappleSwing" unique_id=336962327]
+color = Color(0.18, 0.17, 0.22, 1)
+polygon = PackedVector2Array(0, 296, 288, 296, 288, 332, 0, 332)
+
+[node name="FloorRightVisual" type="Polygon2D" parent="Rooms/Room4_GrappleSwing" unique_id=349806003]
+color = Color(0.18, 0.17, 0.22, 1)
+polygon = PackedVector2Array(352, 296, 640, 296, 640, 332, 352, 332)
+
+[node name="Room4Backplate" type="Polygon2D" parent="Rooms/Room4_GrappleSwing" unique_id=2071923777]
+z_index = -10
+color = Color(0.07, 0.065, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 320, 0, 320)
+
+[node name="Room5_EnemyPull" type="Node2D" parent="Rooms" unique_id=1488043246]
+position = Vector2(760, 470)
+
+[node name="Floor" type="StaticBody2D" parent="Rooms/Room5_EnemyPull" unique_id=197261499]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room5_EnemyPull/Floor" unique_id=1718730300]
+position = Vector2(320, 320)
+shape = SubResource("RoomFloorShape")
+
+[node name="Ceiling" type="StaticBody2D" parent="Rooms/Room5_EnemyPull" unique_id=1872001813]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room5_EnemyPull/Ceiling" unique_id=1338664074]
+position = Vector2(320, 0)
+shape = SubResource("WallHorizontalShape")
+
+[node name="LeftWall" type="StaticBody2D" parent="Rooms/Room5_EnemyPull" unique_id=2048486725]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room5_EnemyPull/LeftWall" unique_id=1323744305]
+position = Vector2(0, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="RightWall" type="StaticBody2D" parent="Rooms/Room5_EnemyPull" unique_id=1139679122]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room5_EnemyPull/RightWall" unique_id=1963402217]
+position = Vector2(640, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="EnemySpawn_PullTarget" type="Marker2D" parent="Rooms/Room5_EnemyPull" unique_id=746869200]
+position = Vector2(430, 264)
+
+[node name="MeleeRangeMarker" type="Marker2D" parent="Rooms/Room5_EnemyPull" unique_id=1333399957]
+position = Vector2(280, 264)
+
+[node name="PromptMarker" type="Marker2D" parent="Rooms/Room5_EnemyPull" unique_id=1176197006]
+position = Vector2(90, 224)
+
+[node name="RoomExit" type="Marker2D" parent="Rooms/Room5_EnemyPull" unique_id=797950621]
+position = Vector2(610, 250)
+
+[node name="FloorVisual" type="Polygon2D" parent="Rooms/Room5_EnemyPull" unique_id=613403254]
+color = Color(0.18, 0.17, 0.22, 1)
+polygon = PackedVector2Array(0, 296, 640, 296, 640, 332, 0, 332)
+
+[node name="Room5Backplate" type="Polygon2D" parent="Rooms/Room5_EnemyPull" unique_id=1494478285]
+z_index = -10
+color = Color(0.07, 0.065, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 320, 0, 320)
+
+[node name="Room6_ProjectileReflect" type="Node2D" parent="Rooms" unique_id=792591921]
+position = Vector2(1520, 470)
+
+[node name="Floor" type="StaticBody2D" parent="Rooms/Room6_ProjectileReflect" unique_id=367759614]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room6_ProjectileReflect/Floor" unique_id=748036409]
+position = Vector2(320, 320)
+shape = SubResource("RoomFloorShape")
+
+[node name="Ceiling" type="StaticBody2D" parent="Rooms/Room6_ProjectileReflect" unique_id=1269517556]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room6_ProjectileReflect/Ceiling" unique_id=862861348]
+position = Vector2(320, 0)
+shape = SubResource("WallHorizontalShape")
+
+[node name="LeftWall" type="StaticBody2D" parent="Rooms/Room6_ProjectileReflect" unique_id=1739660941]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room6_ProjectileReflect/LeftWall" unique_id=202816544]
+position = Vector2(0, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="RightWall" type="StaticBody2D" parent="Rooms/Room6_ProjectileReflect" unique_id=1628678491]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room6_ProjectileReflect/RightWall" unique_id=1939582225]
+position = Vector2(640, 160)
+shape = SubResource("WallVerticalShape")
+
+[node name="EnemySpawn_Archer" type="Marker2D" parent="Rooms/Room6_ProjectileReflect" unique_id=2032932808]
+position = Vector2(500, 264)
+
+[node name="CoverBlock" type="StaticBody2D" parent="Rooms/Room6_ProjectileReflect" unique_id=619610957]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Room6_ProjectileReflect/CoverBlock" unique_id=903844334]
+position = Vector2(320, 260)
+scale = Vector2(1.5, 0.4)
+shape = SubResource("WallVerticalShape")
+
+[node name="PromptMarker" type="Marker2D" parent="Rooms/Room6_ProjectileReflect" unique_id=257256884]
+position = Vector2(85, 224)
+
+[node name="RoomExit" type="Marker2D" parent="Rooms/Room6_ProjectileReflect" unique_id=1159632872]
+position = Vector2(610, 250)
+
+[node name="FloorVisual" type="Polygon2D" parent="Rooms/Room6_ProjectileReflect" unique_id=1892542890]
+color = Color(0.18, 0.17, 0.22, 1)
+polygon = PackedVector2Array(0, 296, 640, 296, 640, 332, 0, 332)
+
+[node name="Room6Backplate" type="Polygon2D" parent="Rooms/Room6_ProjectileReflect" unique_id=1964231611]
+z_index = -10
+color = Color(0.07, 0.065, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 320, 0, 320)
+
+[node name="DoorMarkers" type="Node2D" parent="." unique_id=773870047]
+
+[node name="Door_R1_to_R2" type="Marker2D" parent="DoorMarkers" unique_id=101069896]
+position = Vector2(685, 250)
+
+[node name="Door_R2_to_R3" type="Marker2D" parent="DoorMarkers" unique_id=1947148853]
+position = Vector2(1445, 250)
+
+[node name="Door_R3_to_R4" type="Marker2D" parent="DoorMarkers" unique_id=810633981]
+position = Vector2(1840, 390)
+
+[node name="Door_R4_to_R5" type="Marker2D" parent="DoorMarkers" unique_id=322112032]
+position = Vector2(685, 720)
+
+[node name="Door_R5_to_R6" type="Marker2D" parent="DoorMarkers" unique_id=1248894542]
+position = Vector2(1445, 720)
+
+[node name="TutorialPromptMarkers" type="Node2D" parent="." unique_id=866364889]
+
+[node name="Prompt_Room1" type="Marker2D" parent="TutorialPromptMarkers" unique_id=59183086]
+position = Vector2(96, 224)
+
+[node name="Prompt_Room2" type="Marker2D" parent="TutorialPromptMarkers" unique_id=1945048607]
+position = Vector2(880, 224)
+
+[node name="Prompt_Room3" type="Marker2D" parent="TutorialPromptMarkers" unique_id=1116843279]
+position = Vector2(1620, 224)
+
+[node name="Prompt_Room4" type="Marker2D" parent="TutorialPromptMarkers" unique_id=2107383613]
+position = Vector2(86, 694)
+
+[node name="Prompt_Room5" type="Marker2D" parent="TutorialPromptMarkers" unique_id=689623921]
+position = Vector2(850, 694)
+
+[node name="Prompt_Room6" type="Marker2D" parent="TutorialPromptMarkers" unique_id=23196414]
+position = Vector2(1605, 694)
+
+[node name="Player" parent="." unique_id=1870121547 instance=ExtResource("1_nky1v")]
+position = Vector2(50, 270)

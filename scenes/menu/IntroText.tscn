@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://hk47p06440r0"]
+
+[ext_resource type="Script" uid="uid://nei53jy6kp4o" path="res://scripts/ui/IntroTextScene.gd" id="1_17qkg"]
+[ext_resource type="FontFile" uid="uid://20x00kemdwnp" path="res://assets/ui/fonts/atari full.ttf" id="2_qxq7f"]
+
+[node name="IntroTextScene" type="Control" unique_id=1453489740]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_17qkg")
+word_fade_time = 0.2
+word_delay = 0.1
+page_1 = "This is a very early build of CyberKnight. 
+
+It should be obvious, but the art, tutorial and level design are [b]NOT[/b] final.
+
+In fact, I wouldn't even call it art. 
+
+It's literally just shapes.
+
+ This is just meant to test out mechanics.
+
+ It's gonna look like ass for now. Sorry."
+page_2 = "Not even going to lie, I didn't test this out on keyboard and mouse.  
+
+I only used an Xbox controller. 
+
+I can't be assed to test it with keyboard and mouse. 
+
+You're playing a video game, not working in excel. 
+
+Use a controller!"
+
+[node name="Background" type="ColorRect" parent="." unique_id=774875421]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="Node2D" parent="." unique_id=794976181]
+
+[node name="TextBox" type="RichTextLabel" parent="CenterContainer" unique_id=378228088]
+offset_left = 222.0
+offset_top = 8.0
+offset_right = 1502.0
+offset_bottom = 306.0
+scale = Vector2(0.6363808, 0.9505465)
+theme_override_fonts/normal_font = ExtResource("2_qxq7f")
+theme_override_fonts/bold_font = ExtResource("2_qxq7f")
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1897997792]
+layout_mode = 0
+offset_left = 884.0
+offset_top = 563.0
+offset_right = 1234.0
+offset_bottom = 680.0
+text = "Press Enter or A to move on."
+horizontal_alignment = 2
+vertical_alignment = 2

@@ -1,0 +1,6 @@
+{
+  "id": "lightning",
+  "role": "modifier",
+  "display_name": "Lightning",
+  "effect": "chain/pierce"
+}

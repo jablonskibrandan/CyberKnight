@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://bhhw2xseccwa2"]
+
+[ext_resource type="PackedScene" uid="uid://b0r8p8ykc21d4" path="res://scenes/player/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://6787gmgacyev" path="res://scenes/World/floor_01.tscn" id="2_d3ne3"]
+[ext_resource type="PackedScene" uid="uid://ca4gkdvx7jqqn" path="res://scenes/ui/HUD.tscn" id="2_hud"]
+[ext_resource type="Script" uid="uid://dhtueq2jtvip1" path="res://scripts/player/PlayerCamera.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/tether/GrapplePoint.tscn" id="4_grapple"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/SpinOnlyEnemy.tscn" id="5_3il85"]
+[ext_resource type="PackedScene" uid="uid://cjgestlpjr1nc" path="res://scenes/enemies/BasicSoldier.tscn" id="5_soldier"]
+[ext_resource type="PackedScene" uid="uid://dokm4hctvscp7" path="res://scenes/tutorial/TutorialPoint.tscn" id="5_wypfm"]
+[ext_resource type="Script" uid="uid://ccxhuhtxnk4dj" path="res://scripts/tutorial/GateOpen.gd" id="6_egv4g"]
+[ext_resource type="PackedScene" uid="uid://cj0er164x37hn" path="res://scenes/enemies/AirAimingShooter.tscn" id="9_5hki7"]
+[ext_resource type="PackedScene" uid="uid://b505k2c0agw14" path="res://scenes/enemies/GroundSuppressor.tscn" id="9_suppressor"]
+[ext_resource type="PackedScene" uid="uid://7fmr4grbmgv2" path="res://scenes/enemies/CyberWyvernSideWeak.tscn" id="11_wyvern"]
+
+[sub_resource type="RectangleShape2D" id="WallShape"]
+size = Vector2(40, 340)
+
+[node name="TutorialLevel" type="Node2D" unique_id=2026759689]
+
+[node name="World" type="Node2D" parent="." unique_id=1382546973]
+
+[node name="Background" type="ColorRect" parent="World" unique_id=1272540208]
+offset_left = -23640.0
+offset_top = -2221.0002
+offset_right = 2470.0
+offset_bottom = 2679.9998
+scale = Vector2(1, 1.8000002)
+color = Color(0.08, 0.075, 0.12, 1)
+
+[node name="Player" parent="World" unique_id=1175213483 instance=ExtResource("1_player")]
+position = Vector2(-19000, 2903)
+
+[node name="RoomFloors" type="Node2D" parent="World" unique_id=496461031]
+
+[node name="LeftWall" type="StaticBody2D" parent="World" unique_id=662905049]
+position = Vector2(-19097, 2839)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall" unique_id=340844802]
+shape = SubResource("WallShape")
+
+[node name="Visual" type="ColorRect" parent="World/LeftWall" unique_id=866792595]
+offset_left = -20.0
+offset_top = -170.0
+offset_right = 20.0
+offset_bottom = 170.0
+color = Color(0.2, 0.22, 0.28, 1)
+
+[node name="Floor01" parent="World" unique_id=183394433 instance=ExtResource("2_d3ne3")]
+position = Vector2(-18757, 2990)
+
+[node name="Floor02" parent="World" unique_id=227705928 instance=ExtResource("2_d3ne3")]
+position = Vector2(-18037, 2990)
+
+[node name="LeftWall2" type="StaticBody2D" parent="World" unique_id=2070379252]
+position = Vector2(-19097, 2502)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall2" unique_id=303015153]
+shape = SubResource("WallShape")
+
+[node name="Visual" type="ColorRect" parent="World/LeftWall2" unique_id=130981584]
+offset_left = -20.0
+offset_top = -170.0
+offset_right = 20.0
+offset_bottom = 170.0
+color = Color(0.2, 0.22, 0.28, 1)
+
+[node name="TutorialPoint_Movement" parent="World" unique_id=1851024140 instance=ExtResource("5_wypfm")]
+position = Vector2(-18894, 2902)
+message = "Use left stick to move. Right stick to aim and right trigger to fire. A to jump. Hold a after jumping to float. Shooting and floating drain mana. Use B to dash. Dash at the height of your jump to cross large gaps easier."
+
+[node name="Floor03" parent="World" unique_id=35397702 instance=ExtResource("2_d3ne3")]
+position = Vector2(-18652, 2859)
+scale = Vector2(0.22407413, 0.53705484)
+
+[node name="LeftWall3" type="StaticBody2D" parent="World" unique_id=1771055114]
+position = Vector2(-18267.002, 2921)
+scale = Vector2(0.8021984, 1.0463924)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall3" unique_id=1580502557]
+shape = SubResource("WallShape")
+
+[node name="Visual" type="ColorRect" parent="World/LeftWall3" unique_id=1904406063]
+offset_left = -20.0
+offset_top = -170.0
+offset_right = 20.0
+offset_bottom = 170.0
+color = Color(0.2, 0.22, 0.28, 1)
+
+[node name="TutorialPoint_Grapple" parent="World" unique_id=714882196 instance=ExtResource("5_wypfm")]
+position = Vector2(-18139, 2919)
+message = "Use the right bumper (LB) to tether to points like this. Tap to just be boosted up towards the point or hold to do a swing. When swinging, push left or right to gain momentum and release to exit. When releasing, you will start spinning. "
+
+[node name="GrapplePoint" parent="World" unique_id=1366042443 instance=ExtResource("4_grapple")]
+position = Vector2(-18021, 2782)
+
+[node name="Floor04" parent="World" unique_id=1736651248 instance=ExtResource("2_d3ne3")]
+position = Vector2(-17325, 2990)
+
+[node name="TutorialPoint_Spinning" parent="World" unique_id=561353426 instance=ExtResource("5_wypfm")]
+position = Vector2(-17509.002, 2909)
+scale = Vector2(2.999961, 1)
+message = "After a swing, while spinning, you will be able to damage enemies. You should probably watch out for other projectiles; you're not invulnerable. Hitting an enemy will give you a boost upwards too. That's kind of cool, right? Try hitting that thing and killing it with spinning alone. Note that you can float while spinning to help with landing the hit."
+
+[node name="SpinOnlyEnemy" parent="World" unique_id=1320213376 instance=ExtResource("5_3il85")]
+position = Vector2(-17245, 2697)
+
+[node name="GrapplePoint2" parent="World" unique_id=797249159 instance=ExtResource("4_grapple")]
+position = Vector2(-17488, 2793)
+
+[node name="LeftWall4" type="StaticBody2D" parent="World" unique_id=1899194342]
+position = Vector2(-17797, 2847.9998)
+scale = Vector2(0.64352226, 1.0949371)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall4" unique_id=1027919333]
+shape = SubResource("WallShape")
+
+[node name="Visual" type="ColorRect" parent="World/LeftWall4" unique_id=496380237]
+offset_left = -20.0
+offset_top = -170.0
+offset_right = 20.0
+offset_bottom = 170.0
+color = Color(0.2, 0.22, 0.28, 1)
+
+[node name="Node" type="Node" parent="World" unique_id=403028812]
+
+[node name="SpinnerGateWall" type="StaticBody2D" parent="World/Node" unique_id=34419505 node_paths=PackedStringArray("object_to_disable")]
+position = Vector2(-16945, 1616)
+rotation = 3.1415927
+scale = Vector2(1.0374793, -13.988772)
+script = ExtResource("6_egv4g")
+object_to_disable = NodePath(".")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Node/SpinnerGateWall" unique_id=390999999]
+shape = SubResource("WallShape")
+
+[node name="Visual" type="ColorRect" parent="World/Node/SpinnerGateWall" unique_id=337493815]
+offset_left = -20.0
+offset_top = -170.0
+offset_right = 20.0
+offset_bottom = 170.0
+color = Color(0.2, 0.22, 0.28, 1)
+
+[node name="Floor05" parent="World" unique_id=915860227 instance=ExtResource("2_d3ne3")]
+position = Vector2(-16657, 2991)
+scale = Vector2(2.9014428, 1.0680107)
+
+[node name="FinalArea" type="StaticBody2D" parent="World" unique_id=651064646]
+position = Vector2(-15604, 1918.0002)
+scale = Vector2(0.64352226, 5.7749367)
+script = ExtResource("6_egv4g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FinalArea" unique_id=1917947050]
+shape = SubResource("WallShape")
+
+[node name="Visual" type="ColorRect" parent="World/FinalArea" unique_id=1754849626 node_paths=PackedStringArray("object_to_disable")]
+offset_left = -20.0
+offset_top = -170.0
+offset_right = 20.0
+offset_bottom = 170.0
+color = Color(0.2, 0.22, 0.28, 1)
+script = ExtResource("6_egv4g")
+object_to_disable = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
+[node name="Floor06" parent="World" unique_id=1042062162 instance=ExtResource("2_d3ne3")]
+position = Vector2(-14210.001, 2954)
+scale = Vector2(3.9258842, 2.9510841)
+
+[node name="CyberWyvernSideWeak" parent="World" unique_id=1173593880 instance=ExtResource("11_wyvern")]
+position = Vector2(-14595.001, 1861)
+
+[node name="CyberWyvernSideWeak2" parent="World" unique_id=494313148 instance=ExtResource("11_wyvern")]
+position = Vector2(-13450.001, 1905)
+
+[node name="GroundSuppressor" parent="World" unique_id=751803282 instance=ExtResource("9_suppressor")]
+position = Vector2(-13315.001, 2853)
+
+[node name="GroundSuppressor2" parent="World" unique_id=1158123324 instance=ExtResource("9_suppressor")]
+position = Vector2(-14875.001, 2837)
+
+[node name="AirAimingShooter" parent="World" unique_id=903251863 instance=ExtResource("9_5hki7")]
+position = Vector2(-14061.001, 2335)
+
+[node name="Floor07" parent="World" unique_id=1992134003 instance=ExtResource("2_d3ne3")]
+position = Vector2(-14150.001, 2522)
+scale = Vector2(0.9837673, 1.7715623)
+
+[node name="GrapplePoint3" parent="World" unique_id=802188259 instance=ExtResource("4_grapple")]
+position = Vector2(-14654.001, 2632)
+
+[node name="GrapplePoint4" parent="World" unique_id=322395782 instance=ExtResource("4_grapple")]
+position = Vector2(-13559.001, 2629)
+
+[node name="GrapplePoint5" parent="World" unique_id=211384995 instance=ExtResource("4_grapple")]
+position = Vector2(-14481.001, 2032)
+
+[node name="GrapplePoint6" parent="World" unique_id=785248181 instance=ExtResource("4_grapple")]
+position = Vector2(-13754.001, 2019)
+
+[node name="HUD" parent="." unique_id=2030043469 instance=ExtResource("2_hud")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=851551402 node_paths=PackedStringArray("player")]
+position = Vector2(-134, 112)
+script = ExtResource("3_camera")
+player = NodePath("../World/Player")
+look_ahead = 0.0
+fixed_y = 160.0
+
+[node name="TutorialPoint_Combat" parent="." unique_id=1835313635 instance=ExtResource("5_wypfm")]
+position = Vector2(-16786, 2869.0002)
+scale = Vector2(1.36, 1.8800098)
+message = "Probably the most important part... combat. Along with the spin, you can shoot (Right Trigger), and use your sword by pressing X. Shooting drains mana, different weapons drain at different rates.  Pressing RB brings up your force field shield, which blocks incoming projectiles and uses mana. Using your sword regains mana. Being on solid ground also regains mana. Press Y to switch weapons. I gave them all to you for this tutorial. Luck you! In the actual game, you will be able to switch between only two, and combine spells. "
+
+[node name="BasicSoldier" parent="." unique_id=587290060 instance=ExtResource("5_soldier")]
+position = Vector2(-16412, 2941)
+
+[node name="BasicSoldier2" parent="." unique_id=577664652 instance=ExtResource("5_soldier")]
+position = Vector2(-16320, 2940)
+
+[node name="TutorialPoint" parent="." unique_id=25940715 instance=ExtResource("5_wypfm")]
+position = Vector2(-16021, 2917)
+message = "Your final challenge awaits...
+
+Cyber Knight"
+
+[connection signal="killed" from="World/SpinOnlyEnemy" to="World/Node/SpinnerGateWall" method="_on_spin_only_enemy_killed"]
+[connection signal="triggered" from="TutorialPoint" to="World/FinalArea" method="_on_tutorial_point_triggered"]

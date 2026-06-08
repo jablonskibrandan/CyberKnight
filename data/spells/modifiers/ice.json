@@ -1,0 +1,6 @@
+{
+  "id": "ice",
+  "role": "modifier",
+  "display_name": "Ice",
+  "effect": "slow/freeze"
+}

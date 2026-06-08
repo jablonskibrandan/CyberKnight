@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/ManaLeech.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/mana_leech.png" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/HealthComponent.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/combat/EnemyDelegatingHurtbox.gd" id="4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 22.0
+
+[node name="ManaLeech" type="CharacterBody2D" groups=["tether_enemies"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1")
+weapon_drop_chance = 0.22
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3")
+max_health = 2
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_body")

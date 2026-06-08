@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/projectiles/PrototypeWeaponProjectile.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="ProjectileShape"]
+radius = 8.0
+
+[node name="FireBlastProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1")
+weapon_id = "fire_blast"
+damage = 2
+speed = 420.0
+lifetime = 1.1
+status_effect = "burn"
+burn_ticks = 4
+sine_amplitude = 18.0
+sine_frequency = 12.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("ProjectileShape")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(1.0, 0.28, 0.08, 1)
+polygon = PackedVector2Array(-10, -6, 10, 0, -10, 6, -4, 0)

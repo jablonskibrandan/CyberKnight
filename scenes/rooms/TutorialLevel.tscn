@@ -1,0 +1,305 @@
+[gd_scene format=3 uid="uid://bhhw2xseccwa2"]
+
+[ext_resource type="PackedScene" uid="uid://b0r8p8ykc21d4" path="res://scenes/player/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://6787gmgacyev" path="res://scenes/World/floor_01.tscn" id="2_d3ne3"]
+[ext_resource type="PackedScene" uid="uid://5w74egrkfcxh" path="res://scenes/ui/HUD.tscn" id="2_hud"]
+[ext_resource type="Script" uid="uid://dhtueq2jtvip1" path="res://scripts/player/PlayerCamera.gd" id="3_camera"]
+[ext_resource type="PackedScene" uid="uid://d1pqwxjtske56" path="res://scenes/tether/GrapplePoint.tscn" id="4_3il85"]
+[ext_resource type="PackedScene" uid="uid://dokm4hctvscp7" path="res://scenes/tutorial/TutorialPoint.tscn" id="5_wypfm"]
+[ext_resource type="PackedScene" uid="uid://w68agkkkut1o" path="res://scenes/pickups/GemPickup.tscn" id="6_4b1b6"]
+[ext_resource type="Texture2D" uid="uid://bdwhuvode3rmt" path="res://assets/sprites/enemies/spin_only_enemy.png" id="8_egv4g"]
+[ext_resource type="Script" uid="uid://c6s8awq1uuouh" path="res://scenes/rooms/TutorialTarget.gd" id="8_o02a3"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/TutorialGate.tscn" id="10_tl5fr"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/SpinOnlyEnemy.tscn" id="11_vjrm3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/CyberWyvern.tscn" id="12_5hki7"]
+[ext_resource type="PackedScene" uid="uid://cjgestlpjr1nc" path="res://scenes/enemies/BasicSoldier.tscn" id="13_5d3ea"]
+[ext_resource type="PackedScene" uid="uid://cmhqspkf2qd4x" path="res://scenes/environments/ArenaLock.tscn" id="14_atx2l"]
+
+[sub_resource type="RectangleShape2D" id="WallShape"]
+size = Vector2(40, 340)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o02a3"]
+
+[node name="TutorialLevel" type="Node2D" unique_id=2026759689]
+
+[node name="World" type="Node2D" parent="." unique_id=1382546973]
+
+[node name="Background" type="ColorRect" parent="World" unique_id=1272540208]
+offset_left = -12731.0
+offset_top = -4674.0
+offset_right = 13379.0
+offset_bottom = 227.0
+scale = Vector2(1, 1.8000002)
+color = Color(0.08, 0.075, 0.12, 1)
+
+[node name="Player" parent="World" unique_id=1175213483 instance=ExtResource("1_player")]
+position = Vector2(-1732, 53)
+
+[node name="RoomFloors" type="Node2D" parent="World" unique_id=496461031]
+
+[node name="LeftWall" type="StaticBody2D" parent="World" unique_id=662905049]
+position = Vector2(-1820, -389)
+scale = Vector2(1, 3.3599997)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall" unique_id=340844802]
+shape = SubResource("WallShape")
+
+[node name="Visual" type="ColorRect" parent="World/LeftWall" unique_id=866792595]
+offset_left = -20.0
+offset_top = -170.0
+offset_right = 20.0
+offset_bottom = 170.0
+color = Color(0.2, 0.22, 0.28, 1)
+
+[node name="LeftWall3" type="StaticBody2D" parent="World" unique_id=1214497117]
+position = Vector2(444, -2)
+scale = Vector2(1, 0.9199996)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall3" unique_id=1044227278]
+shape = SubResource("WallShape")
+
+[node name="Visual" type="ColorRect" parent="World/LeftWall3" unique_id=1497972867]
+offset_left = -20.0
+offset_top = -170.0
+offset_right = 20.0
+offset_bottom = 170.0
+color = Color(0.2, 0.22, 0.28, 1)
+
+[node name="Floor01" parent="World" unique_id=183394433 instance=ExtResource("2_d3ne3")]
+position = Vector2(5800, 167)
+scale = Vector2(21.200005, 1)
+
+[node name="Floor02" parent="World" unique_id=227705928 instance=ExtResource("2_d3ne3")]
+position = Vector2(-18037, 2990)
+
+[node name="LeftWall2" type="StaticBody2D" parent="World" unique_id=2070379252]
+position = Vector2(-19097, 2502)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall2" unique_id=303015153]
+shape = SubResource("WallShape")
+
+[node name="Visual" type="ColorRect" parent="World/LeftWall2" unique_id=130981584]
+offset_left = -20.0
+offset_top = -170.0
+offset_right = 20.0
+offset_bottom = 170.0
+color = Color(0.2, 0.22, 0.28, 1)
+
+[node name="TutorialPoint_Movement" parent="World" unique_id=1851024140 instance=ExtResource("5_wypfm")]
+position = Vector2(-18894, 2902)
+message = "Use left stick to move. Right stick to aim and right trigger to fire. A to jump. Hold a after jumping to float. Shooting and floating drain mana. Use B to dash. Dash at the height of your jump to cross large gaps easier."
+
+[node name="Floor03" parent="World" unique_id=35397702 instance=ExtResource("2_d3ne3")]
+position = Vector2(-18652, 2859)
+scale = Vector2(0.22407413, 0.53705484)
+
+[node name="GrapplePoint" parent="World" unique_id=2039810500 instance=ExtResource("4_3il85")]
+position = Vector2(228, -14)
+
+[node name="HUD" parent="." unique_id=2030043469 instance=ExtResource("2_hud")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=851551402 node_paths=PackedStringArray("player")]
+position = Vector2(-134, 112)
+script = ExtResource("3_camera")
+player = NodePath("../World/Player")
+look_ahead = 0.0
+fixed_y = 160.0
+
+[node name="TutorialPoint" parent="." unique_id=1090166926 instance=ExtResource("5_wypfm")]
+position = Vector2(-1552, 88)
+message = "Welcome to the tutorial for CyberKnight. The final game will not include this. This is just to show off the mechanics as they are currently."
+
+[node name="TutorialPoint4" parent="." unique_id=518035769 instance=ExtResource("5_wypfm")]
+position = Vector2(-197, 79)
+message = ""
+
+[node name="TutorialPoint5" parent="." unique_id=1029560095 instance=ExtResource("5_wypfm")]
+position = Vector2(60, 80)
+message = "Press and holdLB to attach to a tether point. That's what the circle thing is. Push the left stick right or left and you'll go around the point. Let go and you'll fly. Press B to dash. Try to get over this obstacle with those things in mind "
+
+[node name="TutorialPoint6" parent="." unique_id=581374718 instance=ExtResource("5_wypfm")]
+position = Vector2(702, 79)
+message = "Use RT to fire. LT throws your battle axe. Press LT again to recall it. You aim both of these with the left or right stick, either one. Up to you! Try shooting at the targets. One of them must be hit by the axe. I'm not telling you which! "
+
+[node name="TutorialPoint7" parent="." unique_id=1133023764 instance=ExtResource("5_wypfm")]
+position = Vector2(2793, 54)
+scale = Vector2(1.4800196, 1.9600012)
+message = "When you come out of a swing on a tether, you will be in a spinning state. The enemy at the end here can only be hit while spinning. When you have a mana charge and you spin, you will be in a charged spinning state, "
+
+[node name="TutorialPoint8" parent="." unique_id=684748958 instance=ExtResource("5_wypfm")]
+position = Vector2(4728, 16.000004)
+scale = Vector2(1.4800196, 1.9600012)
+message = "On mana charges: bouncing on an enemy (after a spin) gives a mana charge, doing a full rotation during a swing, and getting a head on hit with the battleaxe."
+
+[node name="TutorialPoint9" parent="." unique_id=74026666 instance=ExtResource("5_wypfm")]
+position = Vector2(5261, 16)
+scale = Vector2(1.4800196, 1.9600012)
+message = "Pressing X will spend a mana charge and restore your mana. When you have all mana available and you press LB and RB, you will do a screen clearing move that damages all enemies on screen."
+
+[node name="TutorialPoint10" parent="." unique_id=876464821 instance=ExtResource("5_wypfm")]
+position = Vector2(5722, 16)
+scale = Vector2(1.4800196, 1.9600012)
+message = "You will now be put into a real fight. Utilize everything you've learned up to this point to defeat the enemies"
+
+[node name="TutorialPoint2" parent="." unique_id=635955948 instance=ExtResource("5_wypfm")]
+position = Vector2(-1312, 87)
+message = "Chrome Gems are the currency 'round these parts. You can jump with A. Collect these. "
+
+[node name="TutorialPoint3" parent="." unique_id=903723700 instance=ExtResource("5_wypfm")]
+position = Vector2(-857, 87)
+message = "Hold A after a jump to hover. This uses mana. So use this sparingly. There are many ways to regain mana, and being on the ground is one of them."
+
+[node name="InitialGems" type="Node2D" parent="." unique_id=2108067585]
+
+[node name="CurrencyPickup" parent="InitialGems" unique_id=1519235207 instance=ExtResource("6_4b1b6")]
+position = Vector2(-1164, 103)
+magnet_acceleration = 10000.0
+max_magnet_speed = 600.0
+
+[node name="CurrencyPickup2" parent="InitialGems" unique_id=1936062180 instance=ExtResource("6_4b1b6")]
+position = Vector2(-1116, 60)
+magnet_acceleration = 10000.0
+max_magnet_speed = 600.0
+
+[node name="CurrencyPickup3" parent="InitialGems" unique_id=1405111769 instance=ExtResource("6_4b1b6")]
+position = Vector2(-1059, 101)
+magnet_acceleration = 10000.0
+max_magnet_speed = 600.0
+
+[node name="FloatGems" type="Node2D" parent="." unique_id=2057780324]
+
+[node name="CurrencyPickup4" parent="FloatGems" unique_id=949068844 instance=ExtResource("6_4b1b6")]
+position = Vector2(-611, 96)
+magnet_acceleration = 10000.0
+max_magnet_speed = 600.0
+
+[node name="CurrencyPickup5" parent="FloatGems" unique_id=984536402 instance=ExtResource("6_4b1b6")]
+position = Vector2(-523, -6)
+magnet_acceleration = 10000.0
+max_magnet_speed = 600.0
+
+[node name="CurrencyPickup6" parent="FloatGems" unique_id=663342378 instance=ExtResource("6_4b1b6")]
+position = Vector2(-469, -6)
+magnet_acceleration = 10000.0
+max_magnet_speed = 600.0
+
+[node name="CurrencyPickup7" parent="FloatGems" unique_id=1292768401 instance=ExtResource("6_4b1b6")]
+position = Vector2(-420, -5)
+magnet_acceleration = 10000.0
+max_magnet_speed = 600.0
+
+[node name="SwingGems" type="Node2D" parent="." unique_id=962744437]
+
+[node name="CurrencyPickup8" parent="SwingGems" unique_id=417755121 instance=ExtResource("6_4b1b6")]
+position = Vector2(235, -97)
+magnet_acceleration = 10000.0
+max_magnet_speed = 600.0
+
+[node name="CurrencyPickup9" parent="SwingGems" unique_id=624384205 instance=ExtResource("6_4b1b6")]
+position = Vector2(234, -157)
+magnet_acceleration = 10000.0
+max_magnet_speed = 600.0
+
+[node name="CurrencyPickup10" parent="SwingGems" unique_id=967497697 instance=ExtResource("6_4b1b6")]
+position = Vector2(299, -212)
+magnet_acceleration = 10000.0
+max_magnet_speed = 600.0
+
+[node name="CurrencyPickup11" parent="SwingGems" unique_id=1000110694 instance=ExtResource("6_4b1b6")]
+position = Vector2(390, -201)
+magnet_acceleration = 10000.0
+max_magnet_speed = 600.0
+
+[node name="TutorialTarget" type="Area2D" parent="." unique_id=718592990 groups=["tutorial_targets"]]
+position = Vector2(949, -217)
+scale = Vector2(1.6000049, 1.6800001)
+collision_layer = 4
+script = ExtResource("8_o02a3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialTarget" unique_id=1175260556]
+scale = Vector2(2.4249957, 2.5238097)
+shape = SubResource("CircleShape2D_o02a3")
+
+[node name="Sprite2D" type="Sprite2D" parent="TutorialTarget" unique_id=1639202594]
+texture = ExtResource("8_egv4g")
+
+[node name="TutorialTarget2" type="Area2D" parent="." unique_id=704331848 groups=["tutorial_targets"]]
+position = Vector2(1388.0001, -242)
+scale = Vector2(1.6000049, 1.6800001)
+collision_layer = 4
+script = ExtResource("8_o02a3")
+movement_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialTarget2" unique_id=122719403]
+scale = Vector2(2.4249957, 2.5238097)
+shape = SubResource("CircleShape2D_o02a3")
+
+[node name="Sprite2D" type="Sprite2D" parent="TutorialTarget2" unique_id=441739686]
+texture = ExtResource("8_egv4g")
+
+[node name="TutorialTarget3" type="Area2D" parent="." unique_id=1281263071 groups=["tutorial_targets"]]
+position = Vector2(1872, -130.00003)
+scale = Vector2(1.6000049, 1.6800001)
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("8_o02a3")
+movement_mode = 2
+is_axe_only_target = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialTarget3" unique_id=1287523483]
+scale = Vector2(2.4249957, 2.5238097)
+shape = SubResource("CircleShape2D_o02a3")
+
+[node name="Sprite2D" type="Sprite2D" parent="TutorialTarget3" unique_id=1781075664]
+texture = ExtResource("8_egv4g")
+
+[node name="TutorialGate" parent="." unique_id=2044542373 instance=ExtResource("10_tl5fr")]
+position = Vector2(2370, -687)
+scale = Vector2(1, 12.800002)
+
+[node name="TutorialGate2" parent="." unique_id=1724240534 instance=ExtResource("10_tl5fr")]
+position = Vector2(4386, -686.99994)
+scale = Vector2(1, 12.800002)
+requirement = 1
+target_group = &"spin_only_enemy"
+
+[node name="GrapplePoint" parent="." unique_id=405615958 instance=ExtResource("4_3il85")]
+position = Vector2(3212, -81)
+
+[node name="GrapplePoint2" parent="." unique_id=514470948 instance=ExtResource("4_3il85")]
+position = Vector2(3629, -183)
+
+[node name="SpinOnlyEnemy" parent="." unique_id=509738146 groups=["spin_only_enemy"] instance=ExtResource("11_vjrm3")]
+position = Vector2(3980, -233)
+collision_layer = 16
+collision_mask = 4
+
+[node name="CyberWyvern" parent="." unique_id=1983410616 groups=["arena_1_enemies"] instance=ExtResource("12_5hki7")]
+position = Vector2(6446, -227)
+hover_distance_x = 200.0
+hover_height = -200.0
+
+[node name="BasicSoldier" parent="." unique_id=587290060 groups=["arena_1_enemies"] instance=ExtResource("13_5d3ea")]
+position = Vector2(6442, 103)
+
+[node name="BasicSoldier2" parent="." unique_id=1169841303 groups=["arena_1_enemies"] instance=ExtResource("13_5d3ea")]
+position = Vector2(6530, 100)
+
+[node name="BasicSoldier3" parent="." unique_id=1705704142 groups=["arena_1_enemies"] instance=ExtResource("13_5d3ea")]
+position = Vector2(6364, 102)
+
+[node name="BasicSoldier4" parent="." unique_id=1707500456 groups=["arena_1_enemies"] instance=ExtResource("13_5d3ea")]
+position = Vector2(6263, 101)
+
+[node name="BasicSoldier5" parent="." unique_id=2055106153 groups=["arena_1_enemies"] instance=ExtResource("13_5d3ea")]
+position = Vector2(6594, 101)
+
+[node name="GrapplePoint3" parent="." unique_id=608681263 instance=ExtResource("4_3il85")]
+position = Vector2(6297, -53)
+
+[node name="GrapplePoint4" parent="." unique_id=1011390764 instance=ExtResource("4_3il85")]
+position = Vector2(6534, -53)
+
+[node name="ArenaLock" parent="." unique_id=2057442005 instance=ExtResource("14_atx2l")]
+position = Vector2(6451.0005, -58)
+scale = Vector2(2.04, 1.4254762)

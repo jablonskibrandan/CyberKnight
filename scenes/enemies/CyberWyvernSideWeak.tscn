@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://7fmr4grbmgv2"]
+
+[ext_resource type="Script" uid="uid://bhfwktpagojgr" path="res://scripts/enemies/CyberWyvernSideWeak.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cim77lnm7dr1r" path="res://assets/sprites/enemies/cyber_wyvern.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(86, 38)
+
+[node name="CyberWyvernSideWeak" type="CharacterBody2D" unique_id=1173593880 groups=["tether_enemies"]]
+collision_layer = 4
+script = ExtResource("1")
+max_health = 16
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1838459819]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1088728582]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1084383337]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1580980029]
+shape = SubResource("RectangleShape2D_1")

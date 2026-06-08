@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://b0r8p8ykc21d4"]
+
+[ext_resource type="Script" uid="uid://cct7co6sgb3wr" path="res://scripts/player/PlayerController.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3sfneyr4fsdu" path="res://scripts/player/PlayerCombat.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://ckcwglwunqtej" path="res://assets/sprites/player/player.png" id="2_v42im"]
+[ext_resource type="Script" uid="uid://oqlvhchi6jx1" path="res://scripts/player/ManaComponent.gd" id="3"]
+[ext_resource type="Script" uid="uid://c7oohho6g4sc" path="res://scripts/combat/HealthComponent.gd" id="4"]
+[ext_resource type="Script" uid="uid://b5336y7l7l38j" path="res://scripts/combat/Hurtbox.gd" id="6"]
+[ext_resource type="Script" uid="uid://3cm8hryml75h" path="res://scripts/tether/TetherComponent.gd" id="10"]
+[ext_resource type="Script" uid="uid://cio66sgnybjbh" path="res://scripts/systems/WeaponLoadout.gd" id="11"]
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(22, 34)
+
+[sub_resource type="RectangleShape2D" id="MeleeShape"]
+size = Vector2(62, 34)
+
+[sub_resource type="CircleShape2D" id="TetherDetectorShape"]
+radius = 260.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1870121547 groups=["player"]]
+collision_layer = 2
+script = ExtResource("1")
+wall_slide_enabled = false
+max_arcane_charge = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1165052572]
+position = Vector2(0, -4)
+texture = ExtResource("2_v42im")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=434676985]
+shape = SubResource("BodyShape")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1719650792]
+script = ExtResource("4")
+destroy_owner_on_death = false
+
+[node name="ManaComponent" type="Node" parent="." unique_id=517231597]
+script = ExtResource("3")
+max_mana = 1000.0
+
+[node name="AimPivot" type="Node2D" parent="." unique_id=87857590]
+
+[node name="MeleeHitbox" type="Area2D" parent="AimPivot" unique_id=1915997763]
+position = Vector2(44, -4)
+collision_layer = 8
+collision_mask = 16
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AimPivot/MeleeHitbox" unique_id=619838867]
+shape = SubResource("MeleeShape")
+
+[node name="SpellSpawnPoint" type="Marker2D" parent="AimPivot" unique_id=707668285]
+position = Vector2(28, -8)
+
+[node name="PlayerCombat" type="Node" parent="." unique_id=304791834]
+script = ExtResource("2")
+melee_knockback_force = 250.0
+axe_ground_direct_mana_reward = false
+speed = 700.0
+
+[node name="TetherComponent" type="Node" parent="." unique_id=1128758821]
+script = ExtResource("10")
+grapple_range = 190.0
+hold_to_swing_time = 0.25
+rope_length = 50.0
+min_swing_rope_length = 80.0
+swing_input_angular_accel = 7.5
+swing_max_angular_speed = 5.5
+swing_release_boost = 0.7
+min_release_speed = 500.0
+max_release_speed = 650.0
+spin_revolutions_required = 0.5
+spin_min_release_speed = 400.0
+spin_max_release_speed = 630.0
+
+[node name="TetherLine" type="Line2D" parent="." unique_id=169000101]
+top_level = true
+z_index = 100
+width = 6.0
+default_color = Color(1, 0, 0, 0.9490196)
+
+[node name="TetherDetector" type="Area2D" parent="." unique_id=366647528]
+collision_layer = 0
+collision_mask = 64
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TetherDetector" unique_id=1118049336]
+shape = SubResource("TetherDetectorShape")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=731217450]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1655669956]
+shape = SubResource("BodyShape")
+
+[node name="WeaponLoadout" type="Node" parent="." unique_id=917008365]
+script = ExtResource("11")

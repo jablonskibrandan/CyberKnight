@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/projectiles/PrototypeWeaponProjectile.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="ProjectileShape"]
+radius = 11.0
+
+[node name="PlasmaCannonProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1")
+weapon_id = "plasma_cannon"
+damage = 6
+speed = 820.0
+lifetime = 4.0
+ricochet_count = 3
+explosion_radius = 54.0
+knockback_force = 160.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("ProjectileShape")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.55, 0.9, 1.0, 1)
+polygon = PackedVector2Array(-16, -9, 14, -4, 20, 0, 14, 4, -16, 9, -7, 0)

@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/projectiles/PrototypeWeaponProjectile.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="ProjectileShape"]
+radius = 6.0
+
+[node name="MagneticJavelinProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1")
+weapon_id = "magnetic_javelin"
+damage = 3
+speed = 860.0
+lifetime = 1.8
+status_effect = "stun"
+status_duration = 1.0
+pierces = true
+weak_point_bonus_multiplier = 1.6
+bonus_damage_tags = ["weak_point", "opened_armor", "cyber"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("ProjectileShape")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.7, 0.95, 1.0, 1)
+polygon = PackedVector2Array(-18, -3, 4, -3, 16, 0, 4, 3, -18, 3)

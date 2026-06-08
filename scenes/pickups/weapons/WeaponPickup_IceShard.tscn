@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/pickups/WeaponPickup.tscn" id="1"]
+
+[node name="WeaponPickup_IceShard" instance=ExtResource("1")]
+weapon_id = "ice_shard"
+display_name = "Ice Shard"
+combine_tag = "ice"

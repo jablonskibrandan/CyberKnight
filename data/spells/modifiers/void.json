@@ -1,0 +1,6 @@
+{
+  "id": "void",
+  "role": "modifier",
+  "display_name": "Void",
+  "effect": "gravity/pull"
+}

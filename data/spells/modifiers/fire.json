@@ -1,0 +1,6 @@
+{
+  "id": "fire",
+  "role": "modifier",
+  "display_name": "Fire",
+  "effect": "burn/explosion"
+}

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://de302tqc03vwr"]
+
+[ext_resource type="Script" uid="uid://fwtfe4duyxok" path="res://scripts/tutorial/InfoTrigger.gd" id="1_jqtaq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v81jp"]
+
+[node name="TutorialPoint" type="Area2D" unique_id=838055364]
+scale = Vector2(5.9710703, 4.9066443)
+collision_layer = 3
+collision_mask = 2
+script = ExtResource("1_jqtaq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1837487279]
+shape = SubResource("RectangleShape2D_v81jp")

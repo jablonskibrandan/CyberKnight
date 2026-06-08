@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://cns7t7xjdvpfh"]
+
+[ext_resource type="Script" uid="uid://bgeqx0rb2de0y" path="res://scripts/ui/MainMenu.gd" id="1_mainmenu"]
+[ext_resource type="FontFile" uid="uid://20x00kemdwnp" path="res://assets/ui/fonts/atari full.ttf" id="2_6jbdy"]
+
+[node name="MainMenu" type="Control" unique_id=863828647]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mainmenu")
+start_scene_path = "uid://bhhw2xseccwa2"
+
+[node name="Background" type="ColorRect" parent="." unique_id=653718803]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.035, 1)
+
+[node name="TitleRoot" type="Control" parent="." unique_id=1247324739]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 95.0
+offset_right = 450.0
+offset_bottom = 275.0
+pivot_offset = Vector2(450, 90)
+
+[node name="CyberLabel" type="Label" parent="TitleRoot" unique_id=310841194]
+layout_mode = 0
+offset_left = 90.0
+offset_right = 810.0
+offset_bottom = 85.0
+pivot_offset = Vector2(360, 42.5)
+theme_override_fonts/font = ExtResource("2_6jbdy")
+text = "CYBER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KnightLabel" type="Label" parent="TitleRoot" unique_id=108502840]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 85.0
+offset_right = 810.0
+offset_bottom = 170.0
+pivot_offset = Vector2(360, 42.5)
+theme_override_fonts/font = ExtResource("2_6jbdy")
+text = "KNIGHT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuRoot" type="Control" parent="." unique_id=1313922914]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 390.0
+offset_right = 250.0
+offset_bottom = 570.0
+pivot_offset = Vector2(250, 90)
+
+[node name="SelectorBox" type="Panel" parent="MenuRoot" unique_id=1664531168]
+visible = false
+layout_mode = 0
+offset_left = 70.0
+offset_top = -8.0
+offset_right = 430.0
+offset_bottom = 58.0
+mouse_filter = 2
+
+[node name="StartGameLabel" type="Label" parent="MenuRoot" unique_id=841454798]
+layout_mode = 0
+offset_left = 90.0
+offset_right = 410.0
+offset_bottom = 50.0
+pivot_offset = Vector2(160, 25)
+theme_override_fonts/font = ExtResource("2_6jbdy")
+theme_override_font_sizes/font_size = 11
+text = "START GAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitLabel" type="Label" parent="MenuRoot" unique_id=1065893142]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 70.0
+offset_right = 410.0
+offset_bottom = 120.0
+pivot_offset = Vector2(160, 25)
+theme_override_fonts/font = ExtResource("2_6jbdy")
+text = "QUIT"
+horizontal_alignment = 1
+vertical_alignment = 1

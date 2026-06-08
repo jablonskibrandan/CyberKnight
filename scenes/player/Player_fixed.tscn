@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d4guwvuxm61bd"]
+
+[ext_resource type="PackedScene" uid="uid://b0r8p8ykc21d4" path="res://scenes/player/Player.tscn" id="1_bj7jh"]
+[ext_resource type="Script" uid="uid://cikbb7kg5l4ok" path="res://scripts/player/DashAfterImageTrail.gd" id="2_mftj1"]
+
+[node name="Player" unique_id=1870121547 instance=ExtResource("1_bj7jh")]
+
+[node name="DashAfterImageTrail" type="Node2D" parent="." index="11" unique_id=419910196 node_paths=PackedStringArray("visual_root")]
+script = ExtResource("2_mftj1")
+visual_root = NodePath("../Sprite2D")

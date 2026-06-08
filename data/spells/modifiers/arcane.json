@@ -1,0 +1,6 @@
+{
+  "id": "arcane",
+  "role": "modifier",
+  "display_name": "Arcane",
+  "effect": "homing/efficiency"
+}

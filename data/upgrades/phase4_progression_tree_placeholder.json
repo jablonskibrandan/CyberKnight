@@ -1,0 +1,17 @@
+{
+  "arcane_tree": [
+    "max_mana",
+    "mana_regen",
+    "overload_spell"
+  ],
+  "blade_tree": [
+    "melee_mana_gain",
+    "slash_projectiles",
+    "momentum_damage"
+  ],
+  "tether_tree": [
+    "longer_grapple",
+    "enemy_pull_cooldown",
+    "projectile_reflect"
+  ]
+}

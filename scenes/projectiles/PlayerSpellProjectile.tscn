@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://de4pctlk4q85r"]
+
+[ext_resource type="Script" uid="uid://bi2q8p3bmf4qp" path="res://scripts/projectiles/PlayerSpellProjectile.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c8sjgmncwu5jl" path="res://assets/sprites/spell_projectile.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://drf1losep4hho" path="res://assets/sprites/projectiles/fireball13.png" id="3_qk6po"]
+[ext_resource type="Texture2D" uid="uid://b0wj6wi0b1ker" path="res://assets/sprites/projectiles/ice11.png" id="4_jhn4g"]
+[ext_resource type="Texture2D" uid="uid://cvp36xixf7cd3" path="res://assets/sprites/projectiles/big-bolt4.png" id="5_oj7yg"]
+[ext_resource type="Texture2D" uid="uid://dipfdcg1rthhi" path="res://assets/sprites/projectiles/fire8.png" id="6_p288l"]
+[ext_resource type="Texture2D" uid="uid://1ys78n2ck5jh" path="res://assets/sprites/projectiles/wisp18.png" id="7_rk1ap"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 8.0
+
+[node name="PlayerSpellProjectile" type="Area2D" unique_id=269412549]
+collision_layer = 8
+collision_mask = 17
+script = ExtResource("1")
+arcane_shot_texture = ExtResource("2")
+fire_bolt_texture = ExtResource("3_qk6po")
+ice_shard_texture = ExtResource("4_jhn4g")
+lightning_bolt_texture = ExtResource("5_oj7yg")
+chaos_meteor_texture = ExtResource("6_p288l")
+black_hole_orb_texture = ExtResource("7_rk1ap")
+homing_chain_bolt_texture = ExtResource("5_oj7yg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=184706243]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=362528330]
+shape = SubResource("CircleShape2D_1")

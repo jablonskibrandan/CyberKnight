@@ -1,0 +1,15 @@
+TextureRect
+HBoxContainer
+ProgressBar
+Sprite2D
+StaticBody2D
+Area2D
+CollisionShape2D
+Polygon2D
+Node2D
+Label
+RichTextLabel
+ColorRect
+Control
+VBoxContainer
+Node

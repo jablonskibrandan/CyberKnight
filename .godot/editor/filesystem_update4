@@ -1,0 +1,3 @@
+res://scenes/rooms/TutorialLevel.tscn
+res://scenes/player/Player.tscn
+res://scripts/tether/TetherComponent.gd

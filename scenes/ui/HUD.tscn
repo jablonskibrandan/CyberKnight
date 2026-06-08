@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://5w74egrkfcxh"]
+
+[ext_resource type="Script" uid="uid://bs1coy1ubijkw" path="res://scripts/ui/HUD.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://b26fk44deebln" path="res://sprites/hp_heart_transparent.png" id="2_6ll6g"]
+[ext_resource type="FontFile" uid="uid://20x00kemdwnp" path="res://assets/ui/fonts/atari full.ttf" id="2_font"]
+[ext_resource type="Texture2D" uid="uid://5gw7wshsrfju" path="res://assets/sprites/ui/charge_meter_0.png" id="3_euikm"]
+[ext_resource type="Texture2D" uid="uid://c055nrf87xb74" path="res://assets/sprites/ui/charge_meter_1.png" id="4_p4k5r"]
+[ext_resource type="Texture2D" uid="uid://b72ptwngmp8s7" path="res://assets/sprites/ui/charge_meter_2.png" id="5_38nk3"]
+[ext_resource type="Texture2D" uid="uid://d8lpkbnusoi7" path="res://assets/sprites/ui/charge_meter_3.png" id="6_6bi52"]
+[ext_resource type="Texture2D" uid="uid://fousmxo0yhxd" path="res://assets/sprites/ui/charge_meter_4.png" id="7_e8r00"]
+[ext_resource type="Texture2D" uid="uid://b5qqt6sh18u7k" path="res://sprites/overdrive_empty_segment.png" id="8_4wy6o"]
+[ext_resource type="Texture2D" uid="uid://cbta4g7dmh0c4" path="res://sprites/overdrive_filled_segment.png" id="9_blesy"]
+[ext_resource type="Texture2D" uid="uid://bntjwc6ob6jg0" path="res://assets/sprites/pickups/spell_pickup.png" id="11_p4k5r"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1310551480]
+process_mode = 3
+script = ExtResource("1_hud")
+heart_texture = ExtResource("2_6ll6g")
+charge_meter_0_texture = ExtResource("3_euikm")
+charge_meter_1_texture = ExtResource("4_p4k5r")
+charge_meter_2_texture = ExtResource("5_38nk3")
+charge_meter_3_texture = ExtResource("6_6bi52")
+charge_meter_4_texture = ExtResource("7_e8r00")
+overdrive_empty_texture = ExtResource("8_4wy6o")
+overdrive_filled_texture = ExtResource("9_blesy")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=24290206]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1237926338]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="HealthHeartsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=433580442]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="HealthLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1964923780]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+text = "Health: 3 / 3"
+
+[node name="ManaBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=460415546]
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+size_flags_horizontal = 0
+value = 100.0
+show_percentage = false
+
+[node name="ManaLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1509227756]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+text = "Mana: 100 / 100"
+
+[node name="SpellLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2121712601]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+text = "Current Spell: "
+
+[node name="ArcaneChargeLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2112435392]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+text = "CHARGE"
+
+[node name="ChargeMeterDisplay" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1296518032]
+custom_minimum_size = Vector2(144, 48)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+stretch_mode = 5
+
+[node name="OverdriveLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=969179506]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+text = "OVERDRIVE"
+
+[node name="OverdriveBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=702552021]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 2
+
+[node name="HealthPotionLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=204497579]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+text = "Potions: ♥♥♥"
+
+[node name="HealthPotionsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1465951119]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1937845466]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=58814684]
+layout_mode = 2
+texture = ExtResource("11_p4k5r")
+
+[node name="CurrencyLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=827924793]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+text = "X 0"
+
+[node name="CenterMessageContainer" type="VBoxContainer" parent="." unique_id=121952515]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 189.0
+offset_right = -6.0
+offset_bottom = -24.0
+alignment = 1
+
+[node name="PausedLabel" type="Label" parent="CenterMessageContainer" unique_id=259930525]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="GetReady" type="Label" parent="CenterMessageContainer" unique_id=1791959663]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+text = "GET READY !!"
+horizontal_alignment = 1
+
+[node name="VentureForth" type="Label" parent="CenterMessageContainer" unique_id=1881610539]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+text = "Venture Forth!"
+horizontal_alignment = 1
+
+[node name="InformationLabel" type="Label" parent="." unique_id=594091423]
+visible = false
+offset_left = 13.0
+offset_top = 182.0
+offset_right = 1288.0
+offset_bottom = 205.0
+theme_override_fonts/font = ExtResource("2_font")
+autowrap_mode = 3
+
+[node name="FPSLabel" type="Label" parent="." unique_id=435215758]
+visible = false
+offset_left = 16.0
+offset_top = 112.0
+offset_right = 200.0
+offset_bottom = 135.0
+theme_override_fonts/font = ExtResource("2_font")
+text = "FPS: 0"

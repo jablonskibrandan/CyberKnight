@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d1pqwxjtske56"]
+
+[ext_resource type="Texture2D" uid="uid://cbkg4kbm60dxf" path="res://assets/sprites/grapple_anchor.png" id="1"]
+[ext_resource type="Script" uid="uid://cpc6f3di4se1q" path="res://scripts/tether/GrapplePoint.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://dpknuc14tvt1j" path="res://assets/sprites/tether/grapple_anchor_locked.png" id="3_5d61d"]
+
+[sub_resource type="CircleShape2D" id="GrappleShape"]
+radius = 18.0
+
+[node name="GrapplePoint" type="Area2D" unique_id=2039810500 groups=["grapple_points"]]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("3")
+active_texture = ExtResource("1")
+locked_texture = ExtResource("3_5d61d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=639732713]
+texture = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1265846868]
+shape = SubResource("GrappleShape")

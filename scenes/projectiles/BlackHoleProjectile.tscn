@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/projectiles/PrototypeWeaponProjectile.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="ProjectileShape"]
+radius = 18.0
+
+[node name="BlackHoleProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1")
+weapon_id = "black_hole"
+damage = 1
+pierces = true
+speed = 160.0
+lifetime = 4.0
+pull_radius = 170.0
+pull_strength = 260.0
+black_hole_traps_enemies = true
+black_hole_core_radius = 42.0
+black_hole_orbit_radius = 15.0
+uses_gravity = false
+gravity = 0.0
+damage_over_time = true
+dot_damage_per_tick = 1
+dot_tick_time = 0.35
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("ProjectileShape")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.75, 0.25, 1.0, 1)
+polygon = PackedVector2Array(0, -18, 13, -13, 18, 0, 13, 13, 0, 18, -13, 13, -18, 0, -13, -13)

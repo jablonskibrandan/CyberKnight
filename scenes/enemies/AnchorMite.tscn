@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://anchormiteprototype"]
+
+[ext_resource type="Script" path="res://scripts/enemies/AnchorMite.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="HurtShape"]
+size = Vector2(34, 34)
+
+[node name="AnchorMite" type="CharacterBody2D"]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("BodyShape")
+
+[node name="HealthComponent" type="Node" parent="."]
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("HurtShape")

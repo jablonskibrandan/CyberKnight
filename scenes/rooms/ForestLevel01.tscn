@@ -1,0 +1,874 @@
+[gd_scene format=3 uid="uid://dm5w2l5nkj7mm"]
+
+[ext_resource type="Shader" uid="uid://4d6c74baiy22" path="res://shaders/WaterReflection.gdshader" id="6_gv71u"]
+[ext_resource type="PackedScene" uid="uid://7fmr4grbmgv2" path="res://scenes/enemies/CyberWyvernSideWeak.tscn" id="11_8vp4g"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/OrcSniper.tscn" id="11_h1fqw"]
+[ext_resource type="PackedScene" path="res://scenes/tether/GrapplePoint.tscn" id="11_h4wl3"]
+[ext_resource type="PackedScene" uid="uid://b505k2c0agw14" path="res://scenes/enemies/GroundSuppressor.tscn" id="14_8vp4g"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ChromeHawk.tscn" id="14_i0rx1"]
+[ext_resource type="PackedScene" uid="uid://ca22m5x0wp214" path="res://scenes/system/game_manager.tscn" id="15_6rqfv"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/GroundBatteryOrc.tscn" id="20_6rqfv"]
+[ext_resource type="PackedScene" uid="uid://cmhqspkf2qd4x" path="res://scenes/environments/ArenaLock.tscn" id="21_6rqfv"]
+[ext_resource type="Script" uid="uid://4ja6cds73cwx" path="res://scripts/environment/BridgePlank.gd" id="bridge_plank_script"]
+[ext_resource type="Script" uid="uid://dhtueq2jtvip1" path="res://scripts/player/PlayerCamera.gd" id="camera_script"]
+[ext_resource type="Script" uid="uid://di3foxqes16or" path="res://scripts/environment/FallingLog.gd" id="falling_log_script"]
+[ext_resource type="PackedScene" uid="uid://uevsj6v5en0e" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="Texture2D" uid="uid://dovtvgwrfdg3" path="res://assets/environment/forest/large_trunk.png" id="large_trunk"]
+[ext_resource type="Texture2D" uid="uid://dnwoaini2rm3" path="res://assets/environment/forest/log_plank.png" id="log_plank"]
+[ext_resource type="PackedScene" uid="uid://b0r8p8ykc21d4" path="res://scenes/player/Player.tscn" id="player"]
+[ext_resource type="Texture2D" uid="uid://pu7ee3lr43we" path="res://assets/environment/forest/tree_blue.png" id="tree_blue"]
+[ext_resource type="Texture2D" uid="uid://jolx0bdms3y7" path="res://assets/environment/forest/tree_dark.png" id="tree_dark"]
+[ext_resource type="Texture2D" uid="uid://88mwculel6os" path="res://assets/environment/forest/tree_mid.png" id="tree_mid"]
+[ext_resource type="Shader" uid="uid://dwxy62cuw7g0i" path="res://scripts/environment/Waterfall.gdshader" id="waterfall_shader"]
+
+[sub_resource type="RectangleShape2D" id="GroundWide"]
+size = Vector2(800, 64)
+
+[sub_resource type="RectangleShape2D" id="GroundNarrow"]
+size = Vector2(320, 48)
+
+[sub_resource type="ShaderMaterial" id="WaterfallMaterial"]
+shader = ExtResource("waterfall_shader")
+shader_parameter/base_color = Color(0.08, 0.32, 0.52, 0.82)
+shader_parameter/streak_color = Color(0.72, 0.95, 1, 0.95)
+shader_parameter/speed = 2.8
+shader_parameter/scale = 18.0
+
+[sub_resource type="ShaderMaterial" id="WaterMaterial"]
+shader = ExtResource("6_gv71u")
+shader_parameter/waterline_screen_y = 0.58
+shader_parameter/water_tint = Color(0.2, 0.62, 0.48, 0.62)
+shader_parameter/distortion_strength = 0.03
+shader_parameter/wave_speed = 1.8
+shader_parameter/surface_highlight_strength = 0.24
+
+[sub_resource type="RectangleShape2D" id="PlankShape"]
+size = Vector2(80, 16)
+
+[sub_resource type="RectangleShape2D" id="PlankDetectorShape"]
+size = Vector2(86, 34)
+
+[node name="ForestLevel01" type="Node2D" unique_id=210597808]
+
+[node name="World" type="Node2D" parent="." unique_id=2093728782]
+
+[node name="Sky" type="ColorRect" parent="World" unique_id=585418070]
+z_index = -100
+offset_left = -1325.0
+offset_top = -998.0
+offset_right = 6775.0
+offset_bottom = 202.0
+scale = Vector2(2.0313888, 2.8838372)
+color = Color(0.31490704, 0.37586132, 0.42473406, 1)
+
+[node name="FarMist" type="ColorRect" parent="World" unique_id=1074409473]
+z_index = -80
+offset_left = -900.0
+offset_top = 180.0
+offset_right = 7200.0
+offset_bottom = 620.0
+color = Color(0.06, 0.14, 0.13, 0.55)
+
+[node name="BGTree00" type="Sprite2D" parent="World" unique_id=2006945385]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(-500, 370)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("tree_blue")
+
+[node name="BGTree01" type="Sprite2D" parent="World" unique_id=1145176898]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(-140, 388)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("tree_dark")
+
+[node name="BGTree02" type="Sprite2D" parent="World" unique_id=957728884]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(220, 406)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("tree_mid")
+
+[node name="BGTree03" type="Sprite2D" parent="World" unique_id=1352261141]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(580, 424)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("tree_blue")
+
+[node name="BGTree04" type="Sprite2D" parent="World" unique_id=19345930]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(940, 370)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("tree_dark")
+
+[node name="BGTree05" type="Sprite2D" parent="World" unique_id=489847109]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(1300, 388)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("tree_mid")
+
+[node name="BGTree06" type="Sprite2D" parent="World" unique_id=303520067]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(1660, 406)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("tree_blue")
+
+[node name="BGTree07" type="Sprite2D" parent="World" unique_id=1939522460]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(2020, 424)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("tree_dark")
+
+[node name="BGTree08" type="Sprite2D" parent="World" unique_id=982113419]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(2380, 370)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("tree_mid")
+
+[node name="BGTree09" type="Sprite2D" parent="World" unique_id=879186660]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(2740, 388)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("tree_blue")
+
+[node name="BGTree10" type="Sprite2D" parent="World" unique_id=1075649648]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(3100, 406)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("tree_dark")
+
+[node name="BGTree11" type="Sprite2D" parent="World" unique_id=169935316]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(3460, 424)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("tree_mid")
+
+[node name="BGTree12" type="Sprite2D" parent="World" unique_id=307527443]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(3820, 370)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("tree_blue")
+
+[node name="BGTree13" type="Sprite2D" parent="World" unique_id=167376446]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(4180, 388)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("tree_dark")
+
+[node name="BGTree14" type="Sprite2D" parent="World" unique_id=1828796]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(4540, 406)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("tree_mid")
+
+[node name="BGTree15" type="Sprite2D" parent="World" unique_id=401921890]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(4900, 424)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("tree_blue")
+
+[node name="BGTree16" type="Sprite2D" parent="World" unique_id=1166035122]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(5260, 370)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("tree_dark")
+
+[node name="BGTree17" type="Sprite2D" parent="World" unique_id=1677061532]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(5620, 388)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("tree_mid")
+
+[node name="BGTree18" type="Sprite2D" parent="World" unique_id=89643810]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(5980, 406)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("tree_blue")
+
+[node name="BGTree19" type="Sprite2D" parent="World" unique_id=1191425513]
+modulate = Color(0.45, 0.65, 0.58, 0.55)
+z_index = 20
+position = Vector2(6340, 424)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("tree_dark")
+
+[node name="LargeTrunk00" type="Sprite2D" parent="World" unique_id=1160569795]
+modulate = Color(0.55, 0.52, 0.45, 0.5)
+z_index = 20
+position = Vector2(200, 350)
+scale = Vector2(2, 2.2)
+texture = ExtResource("large_trunk")
+
+[node name="LargeTrunk01" type="Sprite2D" parent="World" unique_id=537238166]
+modulate = Color(0.55, 0.52, 0.45, 0.5)
+z_index = 20
+position = Vector2(1050, 350)
+scale = Vector2(2, 2.2)
+texture = ExtResource("large_trunk")
+
+[node name="LargeTrunk02" type="Sprite2D" parent="World" unique_id=664160191]
+modulate = Color(0.55, 0.52, 0.45, 0.5)
+z_index = 20
+position = Vector2(1900, 350)
+scale = Vector2(2, 2.2)
+texture = ExtResource("large_trunk")
+
+[node name="LargeTrunk03" type="Sprite2D" parent="World" unique_id=1418337904]
+modulate = Color(0.55, 0.52, 0.45, 0.5)
+z_index = 20
+position = Vector2(2750, 350)
+scale = Vector2(2, 2.2)
+texture = ExtResource("large_trunk")
+
+[node name="LargeTrunk04" type="Sprite2D" parent="World" unique_id=56256644]
+modulate = Color(0.55, 0.52, 0.45, 0.5)
+z_index = 20
+position = Vector2(3600, 350)
+scale = Vector2(2, 2.2)
+texture = ExtResource("large_trunk")
+
+[node name="LargeTrunk05" type="Sprite2D" parent="World" unique_id=1768497608]
+modulate = Color(0.55, 0.52, 0.45, 0.5)
+z_index = 20
+position = Vector2(4450, 350)
+scale = Vector2(2, 2.2)
+texture = ExtResource("large_trunk")
+
+[node name="LargeTrunk06" type="Sprite2D" parent="World" unique_id=66038627]
+modulate = Color(0.55, 0.52, 0.45, 0.5)
+z_index = 20
+position = Vector2(5300, 350)
+scale = Vector2(2, 2.2)
+texture = ExtResource("large_trunk")
+
+[node name="LargeTrunk07" type="Sprite2D" parent="World" unique_id=1719964347]
+modulate = Color(0.55, 0.52, 0.45, 0.5)
+z_index = 20
+position = Vector2(6150, 350)
+scale = Vector2(2, 2.2)
+texture = ExtResource("large_trunk")
+
+[node name="StartGround" type="StaticBody2D" parent="World" unique_id=460281920]
+z_index = 20
+position = Vector2(250, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/StartGround" unique_id=961013037]
+scale = Vector2(1.5, 1.25)
+shape = SubResource("GroundWide")
+
+[node name="Visual" type="ColorRect" parent="World/StartGround" unique_id=1715148718]
+offset_left = -600.0
+offset_top = -40.0
+offset_right = 600.0
+offset_bottom = 40.0
+color = Color(0.18, 0.18, 0.13, 1)
+
+[node name="ForestFloor01" type="StaticBody2D" parent="World" unique_id=909153495]
+z_index = 20
+position = Vector2(1250, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ForestFloor01" unique_id=705792066]
+scale = Vector2(1.125, 1.25)
+shape = SubResource("GroundWide")
+
+[node name="Visual" type="ColorRect" parent="World/ForestFloor01" unique_id=1413856181]
+offset_left = -450.0
+offset_top = -40.0
+offset_right = 450.0
+offset_bottom = 40.0
+color = Color(0.18, 0.18, 0.13, 1)
+
+[node name="LowerApproach" type="StaticBody2D" parent="World" unique_id=2007791675]
+z_index = 20
+position = Vector2(2100, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LowerApproach" unique_id=1370337616]
+scale = Vector2(1.0625, 1.25)
+shape = SubResource("GroundWide")
+
+[node name="Visual" type="ColorRect" parent="World/LowerApproach" unique_id=1168631907]
+offset_left = -425.0
+offset_top = -40.0
+offset_right = 425.0
+offset_bottom = 40.0
+color = Color(0.18, 0.18, 0.13, 1)
+
+[node name="BridgeStartBank" type="StaticBody2D" parent="World" unique_id=927490171]
+z_index = 20
+position = Vector2(2650, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgeStartBank" unique_id=3490473]
+scale = Vector2(0.8125, 1.6667)
+shape = SubResource("GroundNarrow")
+
+[node name="Visual" type="ColorRect" parent="World/BridgeStartBank" unique_id=1974792400]
+offset_left = -130.0
+offset_top = -40.0
+offset_right = 130.0
+offset_bottom = 40.0
+color = Color(0.18, 0.18, 0.13, 1)
+
+[node name="BridgeEndBank" type="StaticBody2D" parent="World" unique_id=2107783336]
+z_index = 20
+position = Vector2(3650, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgeEndBank" unique_id=1671074230]
+scale = Vector2(1.125, 1.6667)
+shape = SubResource("GroundNarrow")
+
+[node name="Visual" type="ColorRect" parent="World/BridgeEndBank" unique_id=1416984869]
+offset_left = -180.0
+offset_top = -40.0
+offset_right = 180.0
+offset_bottom = 40.0
+color = Color(0.18, 0.18, 0.13, 1)
+
+[node name="AfterBridgeFloor" type="StaticBody2D" parent="World" unique_id=1549877264]
+z_index = 20
+position = Vector2(4500, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/AfterBridgeFloor" unique_id=449206193]
+scale = Vector2(1.5, 1.25)
+shape = SubResource("GroundWide")
+
+[node name="Visual" type="ColorRect" parent="World/AfterBridgeFloor" unique_id=276809368]
+offset_left = -600.0
+offset_top = -40.0
+offset_right = 600.0
+offset_bottom = 40.0
+color = Color(0.18, 0.18, 0.13, 1)
+
+[node name="FinalForestFloor" type="StaticBody2D" parent="World" unique_id=236626431]
+z_index = 20
+position = Vector2(5800, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FinalForestFloor" unique_id=129575475]
+scale = Vector2(1.75, 1.25)
+shape = SubResource("GroundWide")
+
+[node name="Visual" type="ColorRect" parent="World/FinalForestFloor" unique_id=554654513]
+offset_left = -700.0
+offset_top = -40.0
+offset_right = 700.0
+offset_bottom = 40.0
+color = Color(0.18, 0.18, 0.13, 1)
+
+[node name="UpperBranchA" type="StaticBody2D" parent="World" unique_id=2039183875]
+z_index = 20
+position = Vector2(1500, 315)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/UpperBranchA" unique_id=293783261]
+scale = Vector2(1.3125, 0.9583)
+shape = SubResource("GroundNarrow")
+
+[node name="Visual" type="ColorRect" parent="World/UpperBranchA" unique_id=606354031]
+offset_left = -210.0
+offset_top = -23.0
+offset_right = 210.0
+offset_bottom = 23.0
+color = Color(0.15, 0.13, 0.1, 1)
+
+[node name="UpperBranchB" type="StaticBody2D" parent="World" unique_id=382357957]
+z_index = 20
+position = Vector2(2100, 245)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/UpperBranchB" unique_id=1604670641]
+scale = Vector2(1.125, 0.9583)
+shape = SubResource("GroundNarrow")
+
+[node name="Visual" type="ColorRect" parent="World/UpperBranchB" unique_id=1155342832]
+offset_left = -180.0
+offset_top = -23.0
+offset_right = 180.0
+offset_bottom = 23.0
+color = Color(0.15, 0.13, 0.1, 1)
+
+[node name="UpperBranchC" type="StaticBody2D" parent="World" unique_id=1840882934]
+z_index = 20
+position = Vector2(2700, 305)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/UpperBranchC" unique_id=864409697]
+scale = Vector2(1.4375, 0.9583)
+shape = SubResource("GroundNarrow")
+
+[node name="Visual" type="ColorRect" parent="World/UpperBranchC" unique_id=1842153767]
+offset_left = -230.0
+offset_top = -23.0
+offset_right = 230.0
+offset_bottom = 23.0
+color = Color(0.15, 0.13, 0.1, 1)
+
+[node name="WaterfallHighLedge" type="StaticBody2D" parent="World" unique_id=1201853161]
+z_index = 20
+position = Vector2(3980, 250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WaterfallHighLedge" unique_id=568367230]
+scale = Vector2(1.125, 0.9583)
+shape = SubResource("GroundNarrow")
+
+[node name="Visual" type="ColorRect" parent="World/WaterfallHighLedge" unique_id=707470043]
+offset_left = -180.0
+offset_top = -23.0
+offset_right = 180.0
+offset_bottom = 23.0
+color = Color(0.15, 0.13, 0.1, 1)
+
+[node name="WaterfallExitLedge" type="StaticBody2D" parent="World" unique_id=2051924918]
+z_index = 20
+position = Vector2(4850, 325)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WaterfallExitLedge" unique_id=2097746494]
+scale = Vector2(1.5, 0.9583)
+shape = SubResource("GroundNarrow")
+
+[node name="Visual" type="ColorRect" parent="World/WaterfallExitLedge" unique_id=257253510]
+offset_left = -240.0
+offset_top = -23.0
+offset_right = 240.0
+offset_bottom = 23.0
+color = Color(0.15, 0.13, 0.1, 1)
+
+[node name="LeftBoundary" type="StaticBody2D" parent="World" unique_id=1378688370]
+z_index = 20
+position = Vector2(-420, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftBoundary" unique_id=997323756]
+scale = Vector2(0.25, 16.6667)
+shape = SubResource("GroundNarrow")
+
+[node name="Visual" type="ColorRect" parent="World/LeftBoundary" unique_id=1759359664]
+offset_left = -40.0
+offset_top = -400.0
+offset_right = 40.0
+offset_bottom = 400.0
+color = Color(0.11, 0.11, 0.1, 1)
+
+[node name="RightBoundary" type="StaticBody2D" parent="World" unique_id=500446563]
+z_index = 20
+position = Vector2(6650, 180)
+
+[node name="Waterfall" type="ColorRect" parent="World" unique_id=714009832]
+z_index = -50
+material = SubResource("WaterfallMaterial")
+offset_left = 4210.0
+offset_top = 110.0
+offset_right = 4420.0
+offset_bottom = 575.0
+color = Color(0.08, 0.32, 0.52, 0.82)
+
+[node name="WaterfallPool" type="ColorRect" parent="World" unique_id=414630444]
+z_index = 200
+material = SubResource("WaterMaterial")
+offset_left = 2550.0
+offset_top = 536.0
+offset_right = 5000.0
+offset_bottom = 735.0
+color = Color(0.05, 0.28, 0.42, 0.85)
+
+[node name="WaterfallMist" type="ColorRect" parent="World" unique_id=1334811081]
+z_index = 2
+offset_left = 4020.0
+offset_top = 505.0
+offset_right = 4650.0
+offset_bottom = 575.0
+color = Color(0.6, 0.95, 1, 0.18)
+
+[node name="BridgePlank00" type="StaticBody2D" parent="World" unique_id=1347735355]
+z_index = 20
+position = Vector2(2820, 500)
+script = ExtResource("bridge_plank_script")
+sag_distance = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank00" unique_id=1758019063]
+position = Vector2(0, 3)
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/BridgePlank00" unique_id=1361345734]
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/BridgePlank00" unique_id=30145295]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank00/PlayerDetector" unique_id=1829303409]
+position = Vector2(0, -12)
+shape = SubResource("PlankDetectorShape")
+
+[node name="BridgePlank01" type="StaticBody2D" parent="World" unique_id=1378446664]
+z_index = 20
+position = Vector2(2900, 502)
+script = ExtResource("bridge_plank_script")
+sag_distance = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank01" unique_id=427510030]
+position = Vector2(0, 4)
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/BridgePlank01" unique_id=187169242]
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/BridgePlank01" unique_id=801525404]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank01/PlayerDetector" unique_id=1796190540]
+position = Vector2(0, -12)
+shape = SubResource("PlankDetectorShape")
+
+[node name="BridgePlank02" type="StaticBody2D" parent="World" unique_id=14513568]
+z_index = 20
+position = Vector2(2980, 505)
+script = ExtResource("bridge_plank_script")
+sag_distance = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank02" unique_id=967772823]
+position = Vector2(0, 4)
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/BridgePlank02" unique_id=1245049264]
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/BridgePlank02" unique_id=1592581723]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank02/PlayerDetector" unique_id=1428844337]
+position = Vector2(0, -12)
+shape = SubResource("PlankDetectorShape")
+
+[node name="BridgePlank03" type="StaticBody2D" parent="World" unique_id=266144336]
+z_index = 20
+position = Vector2(3060, 507)
+script = ExtResource("bridge_plank_script")
+sag_distance = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank03" unique_id=1621557892]
+position = Vector2(0, 4)
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/BridgePlank03" unique_id=1720278666]
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/BridgePlank03" unique_id=120387665]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank03/PlayerDetector" unique_id=849033252]
+position = Vector2(0, -12)
+shape = SubResource("PlankDetectorShape")
+
+[node name="BridgePlank04" type="StaticBody2D" parent="World" unique_id=1718343315]
+z_index = 20
+position = Vector2(3139, 510)
+script = ExtResource("bridge_plank_script")
+sag_distance = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank04" unique_id=150651444]
+position = Vector2(0, 3)
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/BridgePlank04" unique_id=167831893]
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/BridgePlank04" unique_id=1476538462]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank04/PlayerDetector" unique_id=1773129969]
+position = Vector2(0, -12)
+shape = SubResource("PlankDetectorShape")
+
+[node name="BridgePlank05" type="StaticBody2D" parent="World" unique_id=2034169871]
+z_index = 20
+position = Vector2(3219, 510)
+script = ExtResource("bridge_plank_script")
+sag_distance = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank05" unique_id=817256969]
+position = Vector2(0, 5)
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/BridgePlank05" unique_id=220319821]
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/BridgePlank05" unique_id=566834575]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank05/PlayerDetector" unique_id=1893769866]
+position = Vector2(0, -12)
+shape = SubResource("PlankDetectorShape")
+
+[node name="BridgePlank06" type="StaticBody2D" parent="World" unique_id=166187006]
+z_index = 20
+position = Vector2(3300, 507)
+script = ExtResource("bridge_plank_script")
+sag_distance = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank06" unique_id=422261339]
+position = Vector2(0, 5)
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/BridgePlank06" unique_id=1456793160]
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/BridgePlank06" unique_id=1737113684]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank06/PlayerDetector" unique_id=707669636]
+position = Vector2(0, -12)
+shape = SubResource("PlankDetectorShape")
+
+[node name="BridgePlank07" type="StaticBody2D" parent="World" unique_id=459143864]
+z_index = 20
+position = Vector2(3379, 505)
+script = ExtResource("bridge_plank_script")
+sag_distance = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank07" unique_id=16347687]
+position = Vector2(0, 5)
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/BridgePlank07" unique_id=1384268062]
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/BridgePlank07" unique_id=2142869752]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank07/PlayerDetector" unique_id=535751613]
+position = Vector2(0, -12)
+shape = SubResource("PlankDetectorShape")
+
+[node name="BridgePlank08" type="StaticBody2D" parent="World" unique_id=1475842822]
+z_index = 20
+position = Vector2(3460, 500)
+script = ExtResource("bridge_plank_script")
+sag_distance = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank08" unique_id=1619620829]
+position = Vector2(0, 4)
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/BridgePlank08" unique_id=780838841]
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/BridgePlank08" unique_id=1931952475]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BridgePlank08/PlayerDetector" unique_id=809096045]
+position = Vector2(0, -12)
+shape = SubResource("PlankDetectorShape")
+
+[node name="BridgePost2770" type="ColorRect" parent="World" unique_id=1166681396]
+z_index = 1
+offset_left = 2762.0
+offset_top = 408.0
+offset_right = 2778.0
+offset_bottom = 535.0
+color = Color(0.2, 0.12, 0.07, 1)
+
+[node name="BridgePost3590" type="ColorRect" parent="World" unique_id=564348714]
+z_index = 1
+offset_left = 3582.0
+offset_top = 408.0
+offset_right = 3598.0
+offset_bottom = 535.0
+color = Color(0.2, 0.12, 0.07, 1)
+
+[node name="BridgeRopeTop" type="Line2D" parent="World" unique_id=511698419]
+z_index = 2
+points = PackedVector2Array(2770, 430, 3200, 455, 3590, 430)
+width = 5.0
+default_color = Color(0.3, 0.2, 0.1, 1)
+
+[node name="FallingLog00" type="StaticBody2D" parent="World" unique_id=1932372750]
+z_index = 20
+position = Vector2(4080, 360)
+script = ExtResource("falling_log_script")
+drop_delay = 0.75
+reset_after_seconds = 3.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FallingLog00" unique_id=1894474662]
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/FallingLog00" unique_id=927145120]
+scale = Vector2(1.25, 1)
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/FallingLog00" unique_id=1792719650]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FallingLog00/PlayerDetector" unique_id=2138218765]
+position = Vector2(0, -14)
+scale = Vector2(1.3, 1)
+shape = SubResource("PlankDetectorShape")
+
+[node name="FallingLog01" type="StaticBody2D" parent="World" unique_id=43915972]
+z_index = 20
+position = Vector2(4245, 394)
+script = ExtResource("falling_log_script")
+drop_delay = 0.75
+reset_after_seconds = 3.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FallingLog01" unique_id=710403677]
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/FallingLog01" unique_id=765129800]
+scale = Vector2(1.25, 1)
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/FallingLog01" unique_id=1956738154]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FallingLog01/PlayerDetector" unique_id=1494675041]
+position = Vector2(0, -14)
+scale = Vector2(1.3, 1)
+shape = SubResource("PlankDetectorShape")
+
+[node name="FallingLog02" type="StaticBody2D" parent="World" unique_id=1473113239]
+z_index = 20
+position = Vector2(4410, 360)
+script = ExtResource("falling_log_script")
+drop_delay = 0.75
+reset_after_seconds = 3.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FallingLog02" unique_id=1996897891]
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/FallingLog02" unique_id=1564391732]
+scale = Vector2(1.25, 1)
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/FallingLog02" unique_id=598588346]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FallingLog02/PlayerDetector" unique_id=601239158]
+position = Vector2(0, -14)
+scale = Vector2(1.3, 1)
+shape = SubResource("PlankDetectorShape")
+
+[node name="FallingLog03" type="StaticBody2D" parent="World" unique_id=902127958]
+z_index = 20
+position = Vector2(4575, 394)
+script = ExtResource("falling_log_script")
+drop_delay = 0.75
+reset_after_seconds = 3.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FallingLog03" unique_id=817598326]
+shape = SubResource("PlankShape")
+
+[node name="Visual" type="Sprite2D" parent="World/FallingLog03" unique_id=408832181]
+scale = Vector2(1.25, 1)
+texture = ExtResource("log_plank")
+
+[node name="PlayerDetector" type="Area2D" parent="World/FallingLog03" unique_id=2022747700]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FallingLog03/PlayerDetector" unique_id=240888666]
+position = Vector2(0, -14)
+scale = Vector2(1.3, 1)
+shape = SubResource("PlankDetectorShape")
+
+[node name="Player" parent="World" unique_id=1293974982 instance=ExtResource("player")]
+z_index = 100
+position = Vector2(-95, 413)
+
+[node name="WaterfallPool2" type="ColorRect" parent="World" unique_id=1474881987]
+z_index = 200
+material = SubResource("WaterMaterial")
+offset_left = 6437.0
+offset_top = 554.0
+offset_right = 8887.0
+offset_bottom = 753.0
+color = Color(0.05, 0.28, 0.42, 0.85)
+
+[node name="CyberWyvernSideWeak" parent="World" unique_id=1173593880 instance=ExtResource("11_8vp4g")]
+z_index = 20
+position = Vector2(3105, 124)
+max_health = 8
+
+[node name="OrcSniper" parent="World" unique_id=1043884789 instance=ExtResource("11_h1fqw")]
+z_index = 20
+position = Vector2(3423, 170)
+
+[node name="GrapplePoint" parent="World" unique_id=1321995535 instance=ExtResource("11_h4wl3")]
+z_index = 20
+position = Vector2(3101, 276)
+
+[node name="GroundSuppressor2" parent="World" unique_id=779773324 instance=ExtResource("14_8vp4g")]
+position = Vector2(2842, 442)
+
+[node name="GrapplePoint2" parent="World" unique_id=1096088056 instance=ExtResource("11_h4wl3")]
+position = Vector2(6837, 346)
+
+[node name="GrapplePoint3" parent="World" unique_id=19761212 instance=ExtResource("11_h4wl3")]
+position = Vector2(7494, 109)
+
+[node name="GrapplePoint4" parent="World" unique_id=630696534 instance=ExtResource("11_h4wl3")]
+position = Vector2(8095, 351)
+
+[node name="GameManager" parent="." unique_id=153197361 instance=ExtResource("15_6rqfv")]
+
+[node name="HUD" parent="." unique_id=1543658763 instance=ExtResource("hud")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=206173488 node_paths=PackedStringArray("player")]
+position = Vector2(0, 250)
+script = ExtResource("camera_script")
+player = NodePath("../World/Player")
+look_ahead = 0.0
+fixed_y = 250.0
+vertical_deadzone = 110.0
+y_offset = -30.0
+
+[node name="ChromeHawk" parent="." unique_id=1335520922 groups=["arena_1_enemies"] instance=ExtResource("14_i0rx1")]
+z_index = 20
+position = Vector2(4569, 172)
+aggro_range = 200.0
+
+[node name="ChromeHawk2" parent="." unique_id=920716782 groups=["arena_1_enemies"] instance=ExtResource("14_i0rx1")]
+z_index = 20
+position = Vector2(4273, 171)
+aggro_range = 200.0
+
+[node name="GroundBatteryOrc" parent="." unique_id=1505488246 instance=ExtResource("20_6rqfv")]
+position = Vector2(1183, 456)
+
+[node name="GroundSuppressor" parent="." unique_id=751803282 instance=ExtResource("14_8vp4g")]
+position = Vector2(1321, 457)
+
+[node name="ArenaLock" parent="." unique_id=2057442005 instance=ExtResource("21_6rqfv")]
+position = Vector2(4449, 340)
+collision_layer = 1
+collision_mask = 2
+
+[node name="GroundSuppressor2" parent="." unique_id=1947485141 instance=ExtResource("14_8vp4g")]
+position = Vector2(306, 450)
+weapon_drop_chance = 1.0
+
+[node name="GroundSuppressor3" parent="." unique_id=1929917674 instance=ExtResource("14_8vp4g")]
+position = Vector2(430, 447)
+weapon_drop_chance = 1.0

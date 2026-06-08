@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b66f6mhofxpbm"]
+
+[ext_resource type="Texture2D" uid="uid://qj2ikmwa871k" path="res://assets/sprites/projectiles/bomb_placeholder.png" id="1_wfth2"]
+[ext_resource type="Script" uid="uid://bmk6eu8in7by1" path="res://scripts/projectiles/Bomb.gd" id="2_bomb_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bomb_body"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_explosion"]
+radius = 58.0
+
+[node name="Bomb" type="Area2D" unique_id=1647487771]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("2_bomb_script")
+initial_velocity = null
+explosion_delay = null
+arm_time = null
+damage = null
+knockback_force = null
+explosion_linger_time = null
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1133055382]
+texture = ExtResource("1_wfth2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=573918942]
+shape = SubResource("CircleShape2D_bomb_body")
+
+[node name="ExplosionRadius" type="Area2D" parent="." unique_id=1603370105]
+collision_layer = 0
+collision_mask = 22
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionRadius" unique_id=1435412492]
+shape = SubResource("CircleShape2D_explosion")

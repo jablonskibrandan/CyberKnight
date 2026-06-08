@@ -1,0 +1,19 @@
+{
+  "trees": {
+    "blade": [
+      "combo_finisher",
+      "parry_window",
+      "mana_on_slash"
+    ],
+    "arcane": [
+      "max_mana",
+      "mana_regen",
+      "spell_cost_down"
+    ],
+    "tether": [
+      "range_up",
+      "dash_reset",
+      "projectile_redirect"
+    ]
+  }
+}

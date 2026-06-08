@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dbujytexfeucr"]
+
+[ext_resource type="Script" uid="uid://bgyxe3bhatpin" path="res://scripts/enemies/ChromeHawk.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d0q3ep124e8v5" path="res://assets/sprites/enemies/chrome_hawk.png" id="2"]
+[ext_resource type="Script" uid="uid://c7oohho6g4sc" path="res://scripts/combat/HealthComponent.gd" id="3"]
+[ext_resource type="Script" uid="uid://wscykponb6lh" path="res://scripts/combat/EnemyDelegatingHurtbox.gd" id="4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(44, 28)
+
+[node name="ChromeHawk" type="CharacterBody2D" unique_id=144891871 groups=["tether_enemies"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=548372844]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1228299675]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2043054179]
+script = ExtResource("3")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1529777611]
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1750526552]
+shape = SubResource("RectangleShape2D_body")

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ccy25vld3sy1g"]
+
+[ext_resource type="Script" uid="uid://cggfl43at36n" path="res://scripts/projectiles/ArcProjectile.gd" id="1_arc"]
+
+[sub_resource type="Gradient" id="Gradient_arc"]
+colors = PackedColorArray(1, 0.45, 0.08, 1, 1, 0.95, 0.25, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_arc"]
+gradient = SubResource("Gradient_arc")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 7.0
+
+[node name="ArcProjectile" type="Area2D" unique_id=1393963306]
+collision_layer = 32
+collision_mask = 3
+script = ExtResource("1_arc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2118975143]
+scale = Vector2(0.7, 0.7)
+texture = SubResource("GradientTexture2D_arc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=782940792]
+shape = SubResource("CircleShape2D_hit")

@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/projectiles/PrototypeWeaponProjectile.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="ProjectileShape"]
+radius = 5.0
+
+[node name="ArcanaShotProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1")
+weapon_id = "arcana_shot"
+damage = 1
+speed = 760.0
+lifetime = 2.0
+sine_amplitude = 0.0
+uses_gravity = false
+gravity = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("ProjectileShape")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.95, 0.70, 0.18, 1)
+polygon = PackedVector2Array(-8, -3, 8, 0, -8, 3)

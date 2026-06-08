@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://6787gmgacyev"]
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(720, 40)
+
+[node name="Floor01" type="StaticBody2D" unique_id=183394433]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=354048965]
+shape = SubResource("FloorShape")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1507485521]
+offset_left = -360.0
+offset_top = -20.0
+offset_right = 360.0
+offset_bottom = 20.0
+color = Color(0.2, 0.22, 0.28, 1)

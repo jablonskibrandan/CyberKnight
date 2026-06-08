@@ -1,0 +1,12 @@
+{
+  "id": "basic_arcane_bolt",
+  "name": "Arcane Bolt",
+  "mana_cost": 20,
+  "damage": 1,
+  "speed": 520,
+  "future_hooks": [
+    "element",
+    "fusion",
+    "runes"
+  ]
+}

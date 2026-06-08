@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://w68agkkkut1o"]
+
+[ext_resource type="Script" uid="uid://3d5e4whmmdqd" path="res://scripts/pickups/GemPickup.gd" id="1_tnch5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_currency"]
+radius = 16.0
+
+[node name="CurrencyPickup" type="Area2D" unique_id=1519235207]
+collision_mask = 2
+script = ExtResource("1_tnch5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=758490654]
+shape = SubResource("CircleShape2D_currency")
+
+[node name="Glow" type="Polygon2D" parent="." unique_id=1569357160]
+z_index = -1
+color = Color(0.15, 0.95, 1, 0.28)
+polygon = PackedVector2Array(0, -18, 13, -13, 18, 0, 13, 13, 0, 18, -13, 13, -18, 0, -13, -13)
+
+[node name="Icon" type="Polygon2D" parent="." unique_id=831601237]
+color = Color(0.15, 0.95, 1, 1)
+polygon = PackedVector2Array(0, -11, 8, -5, 8, 5, 0, 11, -8, 5, -8, -5)
+
+[node name="Outline" type="Polygon2D" parent="." unique_id=1509069930]
+visible = false
+color = Color(1, 1, 1, 0.75)
+polygon = PackedVector2Array(0, -14, 10, -7, 10, 7, 0, 14, -10, 7, -10, -7)
+
+[node name="Label" type="Label" parent="." unique_id=998372018]
+visible = false
+offset_left = -32.0
+offset_top = -42.0
+offset_right = 32.0
+offset_bottom = -19.0
+text = "+1"
+horizontal_alignment = 1
